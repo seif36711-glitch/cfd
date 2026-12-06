@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مطور ويب متكامل | السيرة الذاتية التفاعلية 3D</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mono-white: #ffffff;
+      --mono-silver: #d4d4d8;
+      --mono-muted: #a1a1aa;
+      --bg-deep: #050506;
+    }
+    html, body {
+      background-color: var(--bg-deep);
+      color: #f4f4f5;
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #52525b, #ffffff, #a1a1aa);
+      z-index: 60;
+      transition: width 0.08s linear;
+    }
+    /* Cinematic Entrance Curtain */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: #050506;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s;
+    }
+    #intro-curtain.done {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-bar {
+      width: 160px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border-radius: 999px;
+    }
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      animation: introLoad 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes introLoad {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    /* Monochrome Glass Surfaces */
+    .glass {
+      background: rgba(16, 16, 19, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-mono {
+      background: linear-gradient(145deg, rgba(24, 24, 28, 0.88), rgba(9, 9, 11, 0.94));
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.85), 0 0 36px -14px rgba(255, 255, 255, 0.12);
+    }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tilt-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover::before {
+      opacity: 1;
+    }
+    .tilt-card:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .tilt-inner {
+      transform: translateZ(24px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #e4e4e7 48%, #71717a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .skill-bar-fill {
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+      animation: pulse-white 2s infinite;
+    }
+    @keyframes pulse-white {
+      0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65); }
+      70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    }
+
+    /* Scroll & Entrance Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.entered .hero-stagger {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    body.entered .hero-stagger.d1 { transition-delay: 0.08s; }
+    body.entered .hero-stagger.d2 { transition-delay: 0.18s; }
+    body.entered .hero-stagger.d3 { transition-delay: 0.28s; }
+    body.entered .hero-stagger.d4 { transition-delay: 0.38s; }
+
+    .nav-link.active {
+      color: #ffffff;
+      position: relative;
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 999px;
+    }
+
+    @media print {
+      #webgl-canvas, #top-nav, #scene-switcher, #toast-container, #intro-curtain, #scroll-progress, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #09090b !important;
+      }
+      .glass, .glass-mono {
+        background: #ffffff !important;
+        border: 1px solid #d4d4d8 !important;
+        box-shadow: none !important;
+        color: #09090b !important;
+      }
+      .gradient-text {
+        color: #09090b !important;
+        background: none !important;
+      }
+      .reveal, .hero-stagger {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-white/25 selection:text-white">
+
+  <!-- Cinematic Entrance Curtain -->
+  <div id="intro-curtain" aria-hidden="true">
+    <div class="w-12 h-12 rounded-2xl bg-white text-zinc-950 font-black text-lg flex items-center justify-center shadow-2xl">3D</div>
+    <p class="text-xs font-bold tracking-[0.25em] uppercase text-zinc-400">PORTFOLIO INITIALIZING</p>
+    <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+  </div>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Three.js Interactive 3D Canvas -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Navigation -->
+  <header id="top-nav" class="fixed top-3 inset-x-3 md:inset-x-8 z-40">
+    <nav class="max-w-7xl mx-auto glass rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2 shadow-2xl">
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-white flex items-center justify-center text-zinc-950 font-black shadow-lg shadow-white/10 group-hover:scale-105 transition">
+          3D
+        </div>
+        <div class="hidden sm:block">
+          <p id="nav-name" class="text-sm font-extrabold text-white leading-tight"></p>
+          <p id="nav-role" class="text-[11px] text-zinc-400 font-semibold"></p>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-6 text-sm font-semibold text-zinc-400">
+        <a href="#projects" data-section="projects" data-i18n="navProjects" class="nav-link hover:text-white transition">المشاريع</a>
+        <a href="#versatility" data-section="versatility" data-i18n="navVersatility" class="nav-link hover:text-white transition">التنوع والأداء</a>
+        <a href="#skills" data-section="skills" data-i18n="navSkills" class="nav-link hover:text-white transition">المهارات</a>
+        <a href="#experience" data-section="experience" data-i18n="navExperience" class="nav-link hover:text-white transition">العمل الحر</a>
+        <a href="#contact" data-section="contact" data-i18n="navContact" class="nav-link hover:text-white transition">التواصل</a>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a id="nav-ig" href="https://instagram.com/103v7" target="_blank" rel="noopener" class="hidden md:flex px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/15 text-xs font-bold text-zinc-200 items-center gap-1.5 transition">
+          <i data-lucide="instagram" class="w-3.5 h-3.5 text-white"></i>
+          <span dir="ltr">@103v7</span>
+        </a>
+        <button id="btn-customize" type="button" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-zinc-200 flex items-center gap-1.5 transition">
+          <i data-lucide="user-cog" class="w-3.5 h-3.5 text-zinc-300"></i>
+          <span data-i18n="btnCustomize">تخصيص بياناتي</span>
+        </button>
+        <button id="btn-print" type="button" class="hidden sm:flex px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-bold text-zinc-200 items-center gap-1.5 transition">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-zinc-300"></i>
+          <span data-i18n="btnPrint">طباعة / PDF</span>
+        </button>
+        <button id="btn-lang" type="button" class="px-3 py-1.5 rounded-xl bg-white text-zinc-950 hover:bg-zinc-200 text-xs font-extrabold transition">
+          EN
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 space-y-24">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="min-h-[82vh] flex flex-col justify-center pt-6">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="hero-stagger d1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass border border-white/20 text-xs font-bold text-zinc-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-white pulse-dot"></span>
+            <span data-i18n="heroBadge">جاهز للانضمام إلى فريق شركتكم وتنفيذ المشاريع باحترافية</span>
+          </div>
+
+          <h1 class="hero-stagger d2 text-4xl sm:text-5xl lg:text-6xl font-black leading-tight tracking-tight">
+            <span id="hero-name" class="block text-white mb-2"></span>
+            <span data-i18n="heroHeadline" class="gradient-text block">مطور مواقع وتطبيقات ويب تفاعلية 3D</span>
+          </h1>
+
+          <p data-i18n="heroSub" class="hero-stagger d3 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+            مبرمج ومطور ويب متخصص في بناء منصات متكاملة تجمع بين الذكاء الاصطناعي، الاتصال المباشر المشفّر، وتجارب الـ 3D التفاعلية. عملت في مشاريع حرة متعددة وتعاونت مع فرق وعملاء مختلفين مع سجل قوي في تنفيذ المهمات المعقدة وتسليم منتجات سريعة عالية الأداء.
+          </p>
+
+          <div class="hero-stagger d4 flex flex-wrap items-center gap-3 pt-2">
+            <a href="#projects" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-black text-sm shadow-xl shadow-white/10 flex items-center gap-2 transition transform hover:-translate-y-0.5">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+              <span data-i18n="ctaProjects">استعرض أعمالي الحية (3 مشاريع)</span>
+            </a>
+            <a href="#contact" class="px-6 py-3.5 rounded-2xl glass hover:bg-white/10 text-white font-bold text-sm border border-white/20 flex items-center gap-2 transition">
+              <i data-lucide="send" class="w-4 h-4 text-zinc-300"></i>
+              <span data-i18n="ctaHire">تواصل للتوظيف والمقابلة</span>
+            </a>
+            <a id="hero-ig-link" href="https://instagram.com/103v7" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-2xl glass hover:bg-white/10 text-zinc-200 font-bold text-sm border border-white/15 flex items-center gap-2 transition">
+              <i data-lucide="instagram" class="w-4 h-4 text-white"></i>
+              <span dir="ltr">@103v7</span>
+            </a>
+          </div>
+
+          <!-- 3D Scene Interactive Controller -->
+          <div id="scene-switcher" class="hero-stagger d4 pt-4">
+            <p data-i18n="sceneLabel" class="text-xs font-bold text-zinc-400 mb-2 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-white"></i>
+              تحكم في الخلفية ثلاثية الأبعاد (حرّك الماوس للتفاعل):
+            </p>
+            <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl glass">
+              <button type="button" data-scene="core" class="scene-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white text-zinc-950">
+                <span data-i18n="sceneCore">نواة هندسية 3D</span>
+              </button>
+              <button type="button" data-scene="constellation" class="scene-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-zinc-400 hover:text-white">
+                <span data-i18n="sceneConstellation">مجرة الجسيمات</span>
+              </button>
+              <button type="button" data-scene="cybergrid" class="scene-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-zinc-400 hover:text-white">
+                <span data-i18n="sceneGrid">موجات سيبرانية</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Developer Stats Card -->
+        <div class="lg:col-span-5 hero-stagger d3">
+          <div class="tilt-card glass-mono rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="tilt-inner space-y-6">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div>
+                  <span data-i18n="cardTag" class="text-xs font-bold uppercase tracking-wider text-zinc-400">ملف الكفاءة الهندسية</span>
+                  <h2 data-i18n="cardTitle" class="text-xl font-extrabold text-white mt-1">جاهزية فورية للعمل</h2>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+                  <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-3xl font-black text-white">3+</p>
+                  <p data-i18n="stat1" class="text-xs text-zinc-400 font-semibold mt-1">منصات ويب حية منشورة</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-3xl font-black text-zinc-200">100%</p>
+                  <p data-i18n="stat2" class="text-xs text-zinc-400 font-semibold mt-1">التزام بتنفيذ المهمات</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-3xl font-black text-zinc-100">60fps</p>
+                  <p data-i18n="stat3" class="text-xs text-zinc-400 font-semibold mt-1">سرعة وأداء فائق</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                  <p class="text-3xl font-black text-white">3D</p>
+                  <p data-i18n="stat4" class="text-xs text-zinc-400 font-semibold mt-1">واجهات تفاعلية مبتكرة</p>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/15 flex items-start gap-3">
+                <i data-lucide="award" class="w-5 h-5 text-white shrink-0 mt-0.5"></i>
+                <p data-i18n="cardNote" class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  خبرة عملية في العمل الحر (Freelance) والتعامل المباشر مع العملاء والفرق البرمجية لتحويل المتطلبات إلى تطبيقات سريعة ومبهرة.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS SECTION -->
+    <section id="projects" class="reveal space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span data-i18n="projEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">أعمال حقيقية منشورة على Vercel</span>
+          <h2 data-i18n="projHeading" class="text-3xl sm:text-4xl font-black text-white mt-2">المشاريع الرئيسية ونبذة تفصيلية</h2>
+        </div>
+        <p data-i18n="projSub" class="text-sm text-zinc-400 max-w-md">
+          كل مشروع يعكس قدرة تنفيذية مختلفة: من منصات الذكاء الاصطناعي، إلى التواصل المشفّر الفوري، وحتى البيئات التعليمية ثلاثية الأبعاد.
+        </p>
+      </div>
+
+      <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- VERSATILITY, SPEED & PERFORMANCE SECTION -->
+    <section id="versatility" class="reveal space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span data-i18n="versEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">تنوع هندسي وسرعة تنفيذ</span>
+          <h2 data-i18n="versHeading" class="text-3xl sm:text-4xl font-black text-white mt-2">القدرة على بناء أنواع مواقع متعددة بأعلى أداء</h2>
+        </div>
+        <p data-i18n="versSub" class="text-sm text-zinc-400 max-w-md">
+          تصميم معماري مرن يتيح بناء أي نوع من المواقع أو المنصات بسرعة استجابة فائقة وكود منظم قابل للتوسع.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Website Types Grid -->
+        <div class="lg:col-span-7 glass-mono rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 data-i18n="versTypesTitle" class="text-lg font-black text-white">أنواع المواقع والمنصات التي أنفذها</h3>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-zinc-200" data-i18n="versBadge">تخصص متعدد</span>
+          </div>
+          <div id="site-types-grid" class="grid sm:grid-cols-2 gap-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Speed & Performance Metrics -->
+        <div class="lg:col-span-5 tilt-card glass-mono rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="tilt-inner space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 data-i18n="perfTitle" class="text-lg font-black text-white">معايير السرعة والأداء</h3>
+              <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+            </div>
+            <div id="perf-list" class="space-y-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 3D SKILLS MATRIX -->
+    <section id="skills" class="reveal space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span data-i18n="skillsEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">الترسانة التقنية والعملية</span>
+          <h2 data-i18n="skillsHeading" class="text-3xl sm:text-4xl font-black text-white mt-2">المهارات والقدرات الاحترافية</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="skill-filters">
+          <button type="button" data-cat="all" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-zinc-950 transition" data-i18n="catAll">الكل</button>
+          <button type="button" data-cat="frontend" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-zinc-300 hover:text-white transition" data-i18n="catFrontend">الواجهات والـ 3D</button>
+          <button type="button" data-cat="ai_realtime" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-zinc-300 hover:text-white transition" data-i18n="catAi">الذكاء الاصطناعي و P2P</button>
+          <button type="button" data-cat="execution" class="skill-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-zinc-300 hover:text-white transition" data-i18n="catExec">العمل الحر وتنفيذ المهمات</button>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- FREELANCE, COLLABORATION & TASK EXECUTION -->
+    <section id="experience" class="reveal space-y-8">
+      <div>
+        <span data-i18n="expEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">سجل التعاون والانضباط</span>
+        <h2 data-i18n="expHeading" class="text-3xl sm:text-4xl font-black text-white mt-2">العمل الحر، التعاون الجماعي، وتنفيذ المهمات</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="tilt-card glass rounded-3xl p-6 space-y-4">
+          <div class="tilt-inner space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </div>
+            <h3 data-i18n="exp1Title" class="text-xl font-extrabold text-white">التعامل مع عملاء الفريلانس</h3>
+            <p data-i18n="exp1Desc" class="text-sm text-zinc-300 leading-relaxed">
+              تعاونت مع العديد من العملاء في مشاريع حرة متنوعة، بدءاً من فهم الفكرة وتحليل المتطلبات، مروراً بتصميم واجهات جذابة، وحتى الإطلاق النهائي والدعم الفني.
+            </p>
+          </div>
+        </div>
+
+        <div class="tilt-card glass rounded-3xl p-6 space-y-4">
+          <div class="tilt-inner space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <h3 data-i18n="exp2Title" class="text-xl font-extrabold text-white">العمل مع فرق وأشخاص متعددين</h3>
+            <p data-i18n="exp2Desc" class="text-sm text-zinc-300 leading-relaxed">
+              خبرة مرنة في التواصل والعمل المشترك مع مطورين، مصممين، وأصحاب أعمال؛ مما يضمن انسجاماً سريعاً داخل أي فريق برمجي في شركتكم.
+            </p>
+          </div>
+        </div>
+
+        <div class="tilt-card glass rounded-3xl p-6 space-y-4">
+          <div class="tilt-inner space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-white">
+              <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+            </div>
+            <h3 data-i18n="exp3Title" class="text-xl font-extrabold text-white">احترافية تنفيذ المهمات</h3>
+            <p data-i18n="exp3Desc" class="text-sm text-zinc-300 leading-relaxed">
+              قدرة مثبتة على استلام المهمات الصعبة، تقسيمها لحلول عملية، حل المشكلات التقنية بسرعة، وتسليم المهام بأعلى جودة ممكنة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & RECRUITER CTA -->
+    <section id="contact" class="reveal glass-mono rounded-3xl p-6 sm:p-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span data-i18n="contactEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-zinc-400">خطوة نحو الانضمام لفريقكم</span>
+          <h2 data-i18n="contactHeading" class="text-3xl font-black text-white">هل تبحثون عن مطور يصنع الفارق؟</h2>
+          <p data-i18n="contactSub" class="text-sm text-zinc-300 leading-relaxed">
+            أنا جاهز لإجراء مقابلة عمل أو اختبار تقني لإثبات مهاراتي في بناء المواقع الاحترافية والتطبيقات التفاعلية.
+          </p>
+
+          <div id="contact-info-list" class="space-y-3 pt-2 text-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-7 space-y-4 bg-black/50 p-5 sm:p-6 rounded-2xl border border-white/10">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label data-i18n="lblCompany" class="block text-xs font-bold text-zinc-300 mb-1.5">الاسم / الشركة</label>
+              <input id="inp-company" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-white" placeholder="مثال: شركة تقنية / مسؤول التوظيف" />
+            </div>
+            <div>
+              <label data-i18n="lblEmail" class="block text-xs font-bold text-zinc-300 mb-1.5">البريد الإلكتروني للتواصل</label>
+              <input id="inp-email" type="email" required class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-white" placeholder="hr@company.com" />
+            </div>
+          </div>
+          <div>
+            <label data-i18n="lblMsg" class="block text-xs font-bold text-zinc-300 mb-1.5">تفاصيل الوظيفة أو المهمة</label>
+            <textarea id="inp-msg" rows="3" required class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm text-white focus:outline-none focus:border-white" placeholder="اكتب رسالتك أو موعد المقابلة المقترح..."></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-black text-sm shadow-lg shadow-white/10 flex items-center justify-center gap-2 transition">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span data-i18n="btnSend">إرسال دعوة مقابلة / رسالة</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-mono rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-5">
+      <button id="close-project-modal" type="button" class="absolute top-5 left-5 rtl:left-5 ltr:right-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="Close">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="modal-body" class="space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- PROFILE CUSTOMIZER MODAL -->
+  <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-mono rounded-3xl max-w-lg w-full p-6 sm:p-8 relative space-y-5">
+      <button id="close-customizer-modal" type="button" class="absolute top-5 left-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="Close">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div>
+        <h3 data-i18n="custTitle" class="text-xl font-black text-white">تخصيص بياناتك الشخصية في السي في</h3>
+        <p data-i18n="custSub" class="text-xs text-zinc-400 mt-1">أضف اسمك وبيانات تواصلك الحقيقية ليظهر بها السي في فوراً وعند الطباعة.</p>
+      </div>
+      <form id="customizer-form" class="space-y-3">
+        <div>
+          <label data-i18n="custName" class="block text-xs font-bold text-zinc-300 mb-1">الاسم الكامل</label>
+          <input id="cust-name" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" />
+        </div>
+        <div>
+          <label data-i18n="custRole" class="block text-xs font-bold text-zinc-300 mb-1">المسمى الوظيفي</label>
+          <input id="cust-role" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="custEmail" class="block text-xs font-bold text-zinc-300 mb-1">البريد الإلكتروني</label>
+            <input id="cust-email" type="email" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" placeholder="name@email.com" />
+          </div>
+          <div>
+            <label data-i18n="custPhone" class="block text-xs font-bold text-zinc-300 mb-1">رقم الهاتف / واتساب</label>
+            <input id="cust-phone" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" placeholder="+20..." />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label data-i18n="custInstagram" class="block text-xs font-bold text-zinc-300 mb-1">حساب Instagram</label>
+            <input id="cust-instagram" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" placeholder="103v7" />
+          </div>
+          <div>
+            <label data-i18n="custGithub" class="block text-xs font-bold text-zinc-300 mb-1">رابط GitHub أو LinkedIn</label>
+            <input id="cust-github" type="url" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" placeholder="https://github.com/..." />
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-black text-sm transition" data-i18n="custSave">حفظ وتحديث السي في</button>
+          <button id="cust-reset" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-200 font-bold text-sm transition" data-i18n="custReset">استعادة الافتراضي</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================
+    // 1. GROUNDED DATA & BILINGUAL DICTIONARY
+    // =========================================================
+    const DEFAULT_PROFILE = {
+      nameAr: 'مطور ويب متكامل (Full-Stack)',
+      nameEn: 'Full-Stack Creative Developer',
+      roleAr: 'مهندس واجهات 3D وتطبيقات ذكاء اصطناعي',
+      roleEn: '3D Web & AI Applications Engineer',
+      instagram: '103v7',
+      email: '',
+      phone: '',
+      github: ''
+    };
+
+    const PROJECTS = [
+      {
+        id: 'judge-ai',
+        url: 'https://two-theta-76.vercel.app/',
+        badgeAr: 'ذكاء اصطناعي وإنتاجية',
+        badgeEn: 'AI & Productivity',
+        icon: 'brain-circuit',
+        titleAr: 'منصة «القاضي» للذكاء الاصطناعي (THE JUDGE)',
+        titleEn: 'THE JUDGE — AI Multi-Model Platform',
+        summaryAr: 'منصة ذكاء اصطناعي عربية شاملة تفاعلية تجمع بين المحادثة الذكية، القصص التفاعلية، وأدوات الإنتاجية والترفيه في مكان واحد بتصميم Dark Luxury.',
+        summaryEn: 'Comprehensive interactive Arabic AI platform uniting smart chat, interactive stories, productivity tools, and entertainment in a Dark Luxury UI.',
+        highlightsAr: [
+          'دعم نماذج متعددة عبر OpenRouter (Trinity، MiniMax 2.5، GLM 4.5، Trinity Mini)',
+          '4 شخصيات/أوضاع ذكية: خبير شامل، خبير تعلم، باحث رقمي، وسريع ومباشر',
+          '7 أقسام متكاملة: صناعة الصور، نظام التخطيط والمهام، مهام اليوم، المحادثة الصوتية، صالة الألعاب، السجل، والإعدادات',
+          'دعم الإدخال الصوتي، إرفاق الملفات، ونظام نقاط ومستويات/شارات تفاعلي'
+        ],
+        highlightsEn: [
+          'Multi-model switching via OpenRouter (Trinity, MiniMax 2.5, GLM 4.5, Trinity Mini)',
+          '4 AI personas: All-Domain Expert, Learning Expert, Deep Researcher, Fast & Direct',
+          '7 integrated modules: Image Gen, Task Planner, Daily Tasks, Voice Chat, Game Lounge, History, Settings',
+          'Voice input support, file attachments, and gamified points/badges system'
+        ],
+        stack: ['OpenRouter AI', 'Voice Input', 'Task System', 'Dark Luxury UI']
+      },
+      {
+        id: 'judge-p2p',
+        url: 'https://sssss-rouge.vercel.app/',
+        badgeAr: 'تواصل مباشر مشفّر P2P',
+        badgeEn: 'Encrypted P2P Comms',
+        icon: 'shield-check',
+        titleAr: 'تطبيق «القاضي» للتواصل المشفّر (THE JUDGE P2P)',
+        titleEn: 'THE JUDGE — Encrypted P2P Messenger',
+        summaryAr: 'تطبيق تواصل مباشر ومشفّر (Peer-to-Peer) للمحادثات النصية والمكالمات الصوتية والمرئية ومشاركة الشاشة مع ميزة الترجمة الفورية بين اللغات.',
+        summaryEn: 'Direct encrypted Peer-to-Peer app for text chat, voice/video calls, and screen sharing with built-in real-time multi-language translation.',
+        highlightsAr: [
+          'ربط آمن ثنائي عبر الأكواد (توليد معرّف فوري والربط بكود الطرف الآخر) بدون تسجيل دخول تقليدي',
+          'ترجمة فورية مدمجة في شريط المحادثة بين اللغات (مثل: العربية ⇄ البولندية)',
+          'مكالمات صوتية وفيديو ومشاركة شاشة مع تحكم في جودة البث (480p SD / 60 إطار بالثانية)',
+          'إرسال رسائل صوتية، إرفاق ملفات، تغيير لغة الواجهة، وألعاب مدمجة'
+        ],
+        highlightsEn: [
+          'Secure peer pairing via generated IDs & codes without traditional login friction',
+          'Built-in live chat translation between language pairs (e.g., Arabic ⇄ Polish)',
+          'Voice, Video, and Screen Sharing with stream quality controls (480p SD / 60fps)',
+          'Voice notes, file attachments, interface language switcher, and built-in games'
+        ],
+        stack: ['WebRTC / P2P', 'Live Translation', 'Screen Share', 'Minimalist Dark']
+      },
+      {
+        id: 'study-desk',
+        url: 'https://23ss.vercel.app/',
+        badgeAr: 'تعليم تفاعلي 3D',
+        badgeEn: '3D EdTech Experience',
+        icon: 'book-open',
+        titleAr: 'منصة «طاولة المذاكرة» ثلاثية الأبعاد',
+        titleEn: '3D Interactive Study Desk',
+        summaryAr: 'منصة تعليمية وتدوين ملاحظات تفاعلية 3D تحاكي الكتب والدفاتر الورقية الواقعية على مكتب دراسة خشبي مع مؤثرات صوتية وأدوات متخصصة لكل مادة.',
+        summaryEn: 'Interactive 3D learning and note-taking platform simulating realistic paper notebooks on a wooden study desk with sound effects and subject-specific tools.',
+        highlightsAr: [
+          'واجهة دفتر مفتوح بصفحتين متقابلتين مع أنيميشن تقليب الورق ثلاثي الأبعاد',
+          'مؤثرات صوتية واقعية تحاكي صوت كتابة القلم مع خيار التفعيل/التعطيل',
+          '4 كتب متخصصة: دفتر شامل، قاموس ناطق للإنجليزية، أطلس الجغرافيا بخرائط الأقمار الصناعية، ودفتر الرياضيات بحاسبة كاسيو ومرسم هندسي',
+          'التحكم في نوع الخط (مثل خط الرقعة) وحجمه، والتنقل بالأسهم، وإنشاء دفاتر جديدة'
+        ],
+        highlightsEn: [
+          'Two-page open notebook UI with realistic 3D page-flipping animations',
+          'Real-time pen writing sound effects with mute/unmute toggle',
+          '4 specialized books: General Notebook, Talking English Dictionary, Satellite Geography Atlas, Math Casio & Geometry Pad',
+          'Font family (e.g., Ruqaa) & size controls, keyboard navigation, and custom book creation'
+        ],
+        stack: ['3D Page Flip', 'Web Audio SFX', 'EdTech Tools', 'Interactive Desk']
+      }
+    ];
+
+    const WEBSITE_TYPES = [
+      { icon: 'bot', titleAr: 'منصات الذكاء الاصطناعي', titleEn: 'AI & LLM Platforms', descAr: 'ربط نماذج، محادثة صوتية، وصناعة محتوى.', descEn: 'Multi-model chat, voice input & generative tools.' },
+      { icon: 'radio', titleAr: 'تطبيقات التواصل الفوري P2P', titleEn: 'Real-Time P2P Apps', descAr: 'مكالمات، مشاركة شاشة، وترجمة لحظية.', descEn: 'Video/audio calls, screen share & live translation.' },
+      { icon: 'box', titleAr: 'مواقع وتجارب ثلاثية الأبعاد 3D', titleEn: 'Interactive 3D Websites', descAr: 'مشاهد WebGL، أنيميشن تقليب، وتفاعل حي.', descEn: 'WebGL scenes, 3D motion & immersive UI.' },
+      { icon: 'shopping-bag', titleAr: 'متاجر إلكترونية سريعة', titleEn: 'High-Speed E-Commerce', descAr: 'سلة، تصفية ذكية، وتجربة شراء سلسة.', descEn: 'Smart filters, fast checkout & responsive catalogs.' },
+      { icon: 'layout-dashboard', titleAr: 'لوحات تحكم وإدارة (SaaS)', titleEn: 'SaaS & Admin Dashboards', descAr: 'إدارة مهام، تقارير، وصلاحيات دقيقة.', descEn: 'Task systems, analytics & clean data views.' },
+      { icon: 'building-2', titleAr: 'مواقع شركات وصفحات هبوط', titleEn: 'Corporate & Landing Pages', descAr: 'هوية عصرية، SEO قوي، ومعدل تحويل عالٍ.', descEn: 'Modern branding, strong SEO & high conversion.' }
+    ];
+
+    const PERF_METRICS = [
+      { labelAr: 'سلاسة الحركة والأنيميشن (Frame Rate)', labelEn: 'Animation & Render Smoothness', val: '60 FPS', pct: 98 },
+      { labelAr: 'سرعة استجابة الواجهة (UI Responsiveness)', labelEn: 'UI Interaction Speed', val: '< 50ms', pct: 96 },
+      { labelAr: 'توافق الشاشات (Mobile / Tablet / Desktop)', labelEn: 'Cross-Device Responsiveness', val: '100%', pct: 100 },
+      { labelAr: 'هيكلة كود نظيفة وقابلة للتوسع', labelEn: 'Clean Scalable Architecture', val: 'A+', pct: 95 }
+    ];
+
+    const SKILLS = [
+      { id: 1, cat: 'frontend', level: 96, titleAr: 'تطوير الويب ثلاثي الأبعاد (3D / WebGL)', titleEn: '3D Web & Interactive UI (Three.js)', descAr: 'بناء تجارب بصرية ديناميكية، أنيميشن تقليب الورق 3D، وتأثيرات إضاءة وتفاعل فوري.', descEn: 'Dynamic WebGL scenes, 3D book animations, spotlight shaders, and fluid parallax.' },
+      { id: 2, cat: 'frontend', level: 95, titleAr: 'واجهات حديثة وسرعة أداء عالية', titleEn: 'Modern High-Speed UI/UX', descAr: 'تصميم أنظمة Monochrome و Dark Luxury خفيفة وسريعة الاستجابة على كافة الشاشات.', descEn: 'Monochrome & Dark Luxury systems engineered for speed across all viewports.' },
+      { id: 3, cat: 'ai_realtime', level: 93, titleAr: 'تكامل نماذج الذكاء الاصطناعي (AI APIs)', titleEn: 'Multi-Model AI Integration', descAr: 'ربط منصات المحادثة بنماذج متعددة مثل OpenRouter وتخصيص الشخصيات وصناعة الصور.', descEn: 'Integrating OpenRouter LLMs, persona switching, voice chat, and image generation.' },
+      { id: 4, cat: 'ai_realtime', level: 90, titleAr: 'تطبيقات التواصل المباشر P2P والترجمة', titleEn: 'Real-Time P2P & Live Translation', descAr: 'تطوير قنوات ربط آمنة بالأكواد، مكالمات صوت/فيديو، مشاركة الشاشة، والترجمة الفورية.', descEn: 'Code-based secure pairing, voice/video streams, screen share, and instant translation.' },
+      { id: 5, cat: 'execution', level: 98, titleAr: 'العمل الحر والتعاون مع الفرق', titleEn: 'Freelance & Team Collaboration', descAr: 'تجربة غنية في التعامل مع عملاء متعددين والعمل المرن مع مطورين ومصممين.', descEn: 'Proven track record working with diverse freelance clients and cross-functional teams.' },
+      { id: 6, cat: 'execution', level: 99, titleAr: 'تنفيذ المهمات وتسليم المشاريع', titleEn: 'End-to-End Task Execution', descAr: 'تحليل المشكلات، تقسيم المهام، الالتزام بالمواعيد، ونشر مشاريع حية على Vercel.', descEn: 'Breaking down complex requirements, rapid debugging, and shipping production apps.' }
+    ];
+
+    const I18N = {
+      ar: {
+        navProjects: 'المشاريع',
+        navVersatility: 'التنوع والأداء',
+        navSkills: 'المهارات',
+        navExperience: 'العمل الحر',
+        navContact: 'التواصل',
+        btnCustomize: 'تخصيص بياناتي',
+        btnPrint: 'طباعة / PDF',
+        heroBadge: 'جاهز للانضمام إلى فريق شركتكم وتنفيذ المشاريع باحترافية',
+        heroHeadline: 'مطور مواقع وتطبيقات ويب تفاعلية 3D',
+        heroSub: 'مبرمج ومطور ويب متخصص في بناء منصات متكاملة تجمع بين الذكاء الاصطناعي، الاتصال المباشر المشفّر، وتجارب الـ 3D التفاعلية. عملت في مشاريع حرة متعددة وتعاونت مع فرق وعملاء مختلفين مع سجل قوي في تنفيذ المهمات المعقدة وتسليم منتجات سريعة عالية الأداء.',
+        ctaProjects: 'استعرض أعمالي الحية (3 مشاريع)',
+        ctaHire: 'تواصل للتوظيف والمقابلة',
+        sceneLabel: 'تحكم في الخلفية ثلاثية الأبعاد (حرّك الماوس للتفاعل):',
+        sceneCore: 'نواة هندسية 3D',
+        sceneConstellation: 'مجرة الجسيمات',
+        sceneGrid: 'موجات سيبرانية',
+        cardTag: 'ملف الكفاءة الهندسية',
+        cardTitle: 'جاهزية فورية للعمل',
+        stat1: 'منصات ويب حية منشورة',
+        stat2: 'التزام بتنفيذ المهمات',
+        stat3: 'سرعة وأداء فائق',
+        stat4: 'واجهات تفاعلية مبتكرة',
+        cardNote: 'خبرة عملية في العمل الحر (Freelance) والتعامل المباشر مع العملاء والفرق البرمجية لتحويل المتطلبات إلى تطبيقات سريعة ومبهرة.',
+        projEyebrow: 'أعمال حقيقية منشورة على Vercel',
+        projHeading: 'المشاريع الرئيسية ونبذة تفصيلية',
+        projSub: 'كل مشروع يعكس قدرة تنفيذية مختلفة: من منصات الذكاء الاصطناعي، إلى التواصل المشفّر الفوري، وحتى البيئات التعليمية ثلاثية الأبعاد.',
+        versEyebrow: 'تنوع هندسي وسرعة تنفيذ',
+        versHeading: 'القدرة على بناء أنواع مواقع متعددة بأعلى أداء',
+        versSub: 'تصميم معماري مرن يتيح بناء أي نوع من المواقع أو المنصات بسرعة استجابة فائقة وكود منظم قابل للتوسع.',
+        versTypesTitle: 'أنواع المواقع والمنصات التي أنفذها',
+        versBadge: 'تخصص متعدد',
+        perfTitle: 'معايير السرعة والأداء',
+        skillsEyebrow: 'الترسانة التقنية والعملية',
+        skillsHeading: 'المهارات والقدرات الاحترافية',
+        catAll: 'الكل',
+        catFrontend: 'الواجهات والـ 3D',
+        catAi: 'الذكاء الاصطناعي و P2P',
+        catExec: 'العمل الحر وتنفيذ المهمات',
+        expEyebrow: 'سجل التعاون والانضباط',
+        expHeading: 'العمل الحر، التعاون الجماعي، وتنفيذ المهمات',
+        exp1Title: 'التعامل مع عملاء الفريلانس',
+        exp1Desc: 'تعاونت مع العديد من العملاء في مشاريع حرة متنوعة، بدءاً من فهم الفكرة وتحليل المتطلبات، مروراً بتصميم واجهات جذابة، وحتى الإطلاق النهائي والدعم الفني.',
+        exp2Title: 'العمل مع فرق وأشخاص متعددين',
+        exp2Desc: 'خبرة مرنة في التواصل والعمل المشترك مع مطورين، مصممين، وأصحاب أعمال؛ مما يضمن انسجاماً سريعاً داخل أي فريق برمجي في شركتكم.',
+        exp3Title: 'احترافية تنفيذ المهمات',
+        exp3Desc: 'قدرة مثبتة على استلام المهمات الصعبة، تقسيمها لحلول عملية، حل المشكلات التقنية بسرعة، وتسليم المهام بأعلى جودة ممكنة.',
+        contactEyebrow: 'خطوة نحو الانضمام لفريقكم',
+        contactHeading: 'هل تبحثون عن مطور يصنع الفارق؟',
+        contactSub: 'أنا جاهز لإجراء مقابلة عمل أو اختبار تقني لإثبات مهاراتي في بناء المواقع الاحترافية والتطبيقات التفاعلية.',
+        lblCompany: 'الاسم / الشركة',
+        lblEmail: 'البريد الإلكتروني للتواصل',
+        lblMsg: 'تفاصيل الوظيفة أو المهمة',
+        btnSend: 'إرسال دعوة مقابلة / رسالة',
+        custTitle: 'تخصيص بياناتك الشخصية في السي في',
+        custSub: 'أضف اسمك وبيانات تواصلك الحقيقية ليظهر بها السي في فوراً وعند الطباعة.',
+        custName: 'الاسم الكامل',
+        custRole: 'المسمى الوظيفي',
+        custEmail: 'البريد الإلكتروني',
+        custPhone: 'رقم الهاتف / واتساب',
+        custInstagram: 'حساب Instagram',
+        custGithub: 'رابط GitHub أو LinkedIn',
+        custSave: 'حفظ وتحديث السي في',
+        custReset: 'استعادة الافتراضي',
+        visitLive: 'زيارة الموقع الحي',
+        viewDetails: 'عرض النبذة والتفاصيل'
+      },
+      en: {
+        navProjects: 'Projects',
+        navVersatility: 'Speed & Types',
+        navSkills: 'Skills',
+        navExperience: 'Freelance',
+        navContact: 'Hire Me',
+        btnCustomize: 'Customize Info',
+        btnPrint: 'Print / PDF',
+        heroBadge: 'Ready to join your engineering team & deliver high-impact products',
+        heroHeadline: 'Full-Stack & 3D Interactive Web Developer',
+        heroSub: 'Web developer specialized in building production platforms combining AI, encrypted P2P communication, and interactive 3D experiences. Experienced with freelance clients, cross-team collaboration, and delivering fast, high-performance apps.',
+        ctaProjects: 'Explore Live Work (3 Projects)',
+        ctaHire: 'Contact for Interview',
+        sceneLabel: 'Interactive 3D Background Mode (Move mouse to interact):',
+        sceneCore: '3D Geometric Core',
+        sceneConstellation: 'Particle Galaxy',
+        sceneGrid: 'Cyber Wave Grid',
+        cardTag: 'Engineering Readiness',
+        cardTitle: 'Production-Tested',
+        stat1: 'Live Deployed Platforms',
+        stat2: 'Task Execution Commitment',
+        stat3: 'Smooth Speed & Performance',
+        stat4: 'Interactive 3D Interfaces',
+        cardNote: 'Hands-on experience working with freelance clients and diverse teams to turn requirements into fast, memorable web applications.',
+        projEyebrow: 'Live Production Apps on Vercel',
+        projHeading: 'Featured Projects & Overviews',
+        projSub: 'Each live project demonstrates distinct capabilities: multi-model AI platforms, real-time encrypted P2P messaging, and 3D EdTech environments.',
+        versEyebrow: 'Versatility & High Performance',
+        versHeading: 'Building Diverse Website Types at Peak Speed',
+        versSub: 'Flexible architecture engineered to ship any category of web application with ultra-fast responsiveness and clean, scalable code.',
+        versTypesTitle: 'Website & Platform Categories I Build',
+        versBadge: 'Multi-Domain',
+        perfTitle: 'Speed & Performance Standards',
+        skillsEyebrow: 'Technical & Delivery Stack',
+        skillsHeading: 'Core Skills & Capabilities',
+        catAll: 'All',
+        catFrontend: 'Frontend & 3D',
+        catAi: 'AI & Real-Time P2P',
+        catExec: 'Freelance & Execution',
+        expEyebrow: 'Collaboration & Reliability',
+        expHeading: 'Freelance, Teamwork & Task Execution',
+        exp1Title: 'Freelance Client Delivery',
+        exp1Desc: 'Worked directly with numerous freelance clients from requirement gathering and UI/UX crafting to production deployment and support.',
+        exp2Title: 'Multi-Team Collaboration',
+        exp2Desc: 'Flexible communication with developers, designers, and stakeholders—ensuring fast onboarding into any company engineering team.',
+        exp3Title: 'Reliable Task Execution',
+        exp3Desc: 'Proven ability to break down challenging tasks, debug quickly, and ship polished features reliably.',
+        contactEyebrow: 'Next Step',
+        contactHeading: 'Looking for a developer who stands out?',
+        contactSub: 'Available for technical interviews or coding assessments to demonstrate my web and 3D engineering skills.',
+        lblCompany: 'Name / Company',
+        lblEmail: 'Contact Email',
+        lblMsg: 'Role or Task Details',
+        btnSend: 'Send Interview Invite / Message',
+        custTitle: 'Customize Your CV Details',
+        custSub: 'Add your real name and contact info to personalize this CV for applications and PDF export.',
+        custName: 'Full Name',
+        custRole: 'Job Title',
+        custEmail: 'Email Address',
+        custPhone: 'Phone / WhatsApp',
+        custInstagram: 'Instagram Handle',
+        custGithub: 'GitHub or LinkedIn URL',
+        custSave: 'Save & Update CV',
+        custReset: 'Reset Default',
+        visitLive: 'Visit Live Site',
+        viewDetails: 'Full Overview'
+      }
+    };
+
+    // =========================================================
+    // 2. APPLICATION STATE
+    // =========================================================
+    const state = {
+      lang: 'ar',
+      sceneMode: 'core',
+      skillCategory: 'all',
+      profile: { ...DEFAULT_PROFILE }
+    };
+
+    try {
+      const saved = localStorage.getItem('cv_3d_profile_v2');
+      if (saved) state.profile = { ...DEFAULT_PROFILE, ...JSON.parse(saved) };
+    } catch (_) {}
+
+    // =========================================================
+    // 3. THREE.JS 3D MONOCHROME ENGINE
+    // =========================================================
+    let scene, camera, renderer, coreGroup, particlesMesh, gridMesh;
+    let mouseX = 0, mouseY = 0, targetX = 0, targetY = 0;
+
+    function initThree() {
+      const canvas = document.getElementById('webgl-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 26;
+
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+      scene.add(ambient);
+      const keyLight = new THREE.PointLight(0xffffff, 2.2, 100);
+      keyLight.position.set(12, 12, 15);
+      scene.add(keyLight);
+      const rimLight = new THREE.PointLight(0xa1a1aa, 1.8, 100);
+      rimLight.position.set(-14, -10, 12);
+      scene.add(rimLight);
+
+      // Mode 1: Monochrome Geometric Core
+      coreGroup = new THREE.Group();
+      const icoGeo = new THREE.IcosahedronGeometry(6.2, 1);
+      const icoMat = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.32
+      });
+      coreGroup.add(new THREE.Mesh(icoGeo, icoMat));
+
+      const innerGeo = new THREE.OctahedronGeometry(3.2, 0);
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: 0xd4d4d8,
+        metalness: 0.85,
+        roughness: 0.2,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.55
+      });
+      coreGroup.add(new THREE.Mesh(innerGeo, innerMat));
+
+      const ringGeo = new THREE.TorusGeometry(8.8, 0.06, 16, 100);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xa1a1aa, transparent: true, opacity: 0.28 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = Math.PI / 3;
+      coreGroup.add(ring);
+
+      coreGroup.position.set(-7, 1, -4);
+      scene.add(coreGroup);
+
+      // Mode 2: Silver & White Particle Constellation
+      const count = 900;
+      const pos = new Float32Array(count * 3);
+      const col = new Float32Array(count * 3);
+      const c1 = new THREE.Color(0xffffff);
+      const c2 = new THREE.Color(0x71717a);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 65;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 45;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 40 - 5;
+        const mixed = i % 2 === 0 ? c1 : c2;
+        col[i * 3] = mixed.r;
+        col[i * 3 + 1] = mixed.g;
+        col[i * 3 + 2] = mixed.b;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      const pMat = new THREE.PointsMaterial({ size: 0.24, vertexColors: true, transparent: true, opacity: 0.72 });
+      particlesMesh = new THREE.Points(pGeo, pMat);
+      scene.add(particlesMesh);
+
+      // Mode 3: Monochrome Cyber Wave Grid
+      const planeGeo = new THREE.PlaneGeometry(70, 50, 32, 24);
+      const planeMat = new THREE.MeshBasicMaterial({ color: 0xd4d4d8, wireframe: true, transparent: true, opacity: 0.2 });
+      gridMesh = new THREE.Mesh(planeGeo, planeMat);
+      gridMesh.rotation.x = -Math.PI / 2.4;
+      gridMesh.position.y = -9;
+      gridMesh.visible = false;
+      scene.add(gridMesh);
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!camera || !renderer) return;
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = clock.getElapsedTime();
+        targetX += (mouseX * 2.5 - targetX) * 0.05;
+        targetY += (-mouseY * 2.0 - targetY) * 0.05;
+
+        const scrollY = window.scrollY || 0;
+        camera.position.x = targetX;
+        camera.position.y = targetY - scrollY * 0.004;
+        camera.lookAt(0, -scrollY * 0.004, 0);
+
+        if (coreGroup) {
+          coreGroup.rotation.y = t * 0.25 + mouseX * 0.4;
+          coreGroup.rotation.x = t * 0.15 + mouseY * 0.3;
+          coreGroup.children[1].rotation.y = -t * 0.6;
+          coreGroup.children[2].rotation.z = t * 0.3;
+        }
+        if (particlesMesh) {
+          particlesMesh.rotation.y = t * 0.03;
+          particlesMesh.rotation.x = mouseY * 0.08;
+        }
+        if (gridMesh && gridMesh.visible) {
+          const verts = gridMesh.geometry.attributes.position;
+          for (let i = 0; i < verts.count; i++) {
+            const x = verts.getX(i);
+            const y = verts.getY(i);
+            verts.setZ(i, Math.sin(x * 0.22 + t * 1.6) * Math.cos(y * 0.22 + t * 1.2) * 1.6);
+          }
+          verts.needsUpdate = true;
+        }
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function setSceneMode(mode) {
+      state.sceneMode = mode;
+      document.querySelectorAll('.scene-btn').forEach((btn) => {
+        const active = btn.dataset.scene === mode;
+        btn.className = active
+          ? 'scene-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition bg-white text-zinc-950'
+          : 'scene-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition text-zinc-400 hover:text-white';
+      });
+      if (!coreGroup || !particlesMesh || !gridMesh) return;
+      coreGroup.visible = mode === 'core';
+      gridMesh.visible = mode === 'cybergrid';
+      particlesMesh.material.size = mode === 'constellation' ? 0.38 : 0.22;
+      particlesMesh.material.opacity = mode === 'constellation' ? 0.95 : 0.65;
+    }
+
+    // =========================================================
+    // 4. 3D TILT & SCROLL REVEAL ENGINE
+    // =========================================================
+    function bindTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.onmousemove = (e) => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          const rx = ((y / r.height) - 0.5) * -10;
+          const ry = ((x / r.width) - 0.5) * 10;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+        };
+        card.onmouseleave = () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        };
+      });
+    }
+
+    function initScrollAnimations() {
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        }, { threshold: 0.12 });
+        reveals.forEach((el) => observer.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in-view'));
+      }
+
+      const progressBar = document.getElementById('scroll-progress');
+      const navLinks = document.querySelectorAll('.nav-link');
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        let currentId = '';
+        document.querySelectorAll('main section[id]').forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 180 && rect.bottom >= 180) currentId = sec.id;
+        });
+        navLinks.forEach((link) => {
+          link.classList.toggle('active', link.dataset.section === currentId);
+        });
+      }, { passive: true });
+    }
+
+    // =========================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================
+    function renderProfile() {
+      const isAr = state.lang === 'ar';
+      const displayName = isAr ? state.profile.nameAr : state.profile.nameEn;
+      const displayRole = isAr ? state.profile.roleAr : state.profile.roleEn;
+      document.getElementById('nav-name').textContent = displayName;
+      document.getElementById('nav-role').textContent = displayRole;
+      document.getElementById('hero-name').textContent = displayName;
+
+      const igHandle = (state.profile.instagram || '103v7').replace(/^@/, '');
+      const igUrl = `https://instagram.com/${encodeURIComponent(igHandle)}`;
+      const navIg = document.getElementById('nav-ig');
+      const heroIg = document.getElementById('hero-ig-link');
+      if (navIg) {
+        navIg.href = igUrl;
+        navIg.querySelector('span').textContent = `@${igHandle}`;
+      }
+      if (heroIg) {
+        heroIg.href = igUrl;
+        heroIg.querySelector('span').textContent = `@${igHandle}`;
+      }
+
+      const list = document.getElementById('contact-info-list');
+      const items = [
+        `<div class="flex items-center gap-2.5 text-zinc-100"><i data-lucide="instagram" class="w-4 h-4 text-white"></i><span>Instagram: <a href="${escapeHtml(igUrl)}" target="_blank" rel="noopener" dir="ltr" class="underline hover:text-zinc-300 font-bold">@${escapeHtml(igHandle)}</a></span></div>`
+      ];
+      if (state.profile.email) {
+        items.push(`<div class="flex items-center gap-2.5 text-zinc-200"><i data-lucide="mail" class="w-4 h-4 text-zinc-300"></i><span>${escapeHtml(state.profile.email)}</span></div>`);
+      }
+      if (state.profile.phone) {
+        items.push(`<div class="flex items-center gap-2.5 text-zinc-200"><i data-lucide="phone" class="w-4 h-4 text-zinc-300"></i><span dir="ltr">${escapeHtml(state.profile.phone)}</span></div>`);
+      }
+      if (state.profile.github) {
+        items.push(`<div class="flex items-center gap-2.5 text-zinc-200"><i data-lucide="link" class="w-4 h-4 text-zinc-300"></i><a href="${escapeHtml(state.profile.github)}" target="_blank" rel="noopener" class="underline hover:text-white">${escapeHtml(state.profile.github)}</a></div>`);
+      }
+      list.innerHTML = items.join('');
+    }
+
+    function renderProjects() {
+      const isAr = state.lang === 'ar';
+      const dict = I18N[state.lang];
+      const grid = document.getElementById('projects-grid');
+
+      grid.innerHTML = PROJECTS.map((p) => {
+        const title = isAr ? p.titleAr : p.titleEn;
+        const badge = isAr ? p.badgeAr : p.badgeEn;
+        const summary = isAr ? p.summaryAr : p.summaryEn;
+        const highlights = isAr ? p.highlightsAr : p.highlightsEn;
+
+        return `
+          <article class="tilt-card glass-mono rounded-3xl p-6 flex flex-col justify-between gap-5">
+            <div class="tilt-inner space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold border text-zinc-200 bg-white/10 border-white/20">${badge}</span>
+                <i data-lucide="${p.icon}" class="w-5 h-5 text-white"></i>
+              </div>
+              <h3 class="text-xl font-black text-white leading-snug">${title}</h3>
+              <p class="text-sm text-zinc-300 leading-relaxed">${summary}</p>
+              <ul class="space-y-1.5 text-xs text-zinc-300">
+                ${highlights.slice(0, 2).map((h) => `<li class="flex items-start gap-2"><span class="text-white mt-0.5">✦</span><span>${h}</span></li>`).join('')}
+              </ul>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${p.stack.map((s) => `<span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-semibold text-zinc-300">${s}</span>`).join('')}
+              </div>
+            </div>
+            <div class="tilt-inner flex items-center gap-2 pt-3 border-t border-white/10">
+              <button type="button" data-project-id="${p.id}" class="open-project-btn flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-zinc-200"></i>
+                <span>${dict.viewDetails}</span>
+              </button>
+              <a href="${p.url}" target="_blank" rel="noopener" class="py-2.5 px-3.5 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 text-xs font-black flex items-center gap-1.5 transition">
+                <span>${dict.visitLive}</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.open-project-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+      });
+    }
+
+    function renderVersatility() {
+      const isAr = state.lang === 'ar';
+      const typesGrid = document.getElementById('site-types-grid');
+      typesGrid.innerHTML = WEBSITE_TYPES.map((t) => `
+        <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+            <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-extrabold text-white">${isAr ? t.titleAr : t.titleEn}</h4>
+            <p class="text-xs text-zinc-400 mt-0.5 leading-relaxed">${isAr ? t.descAr : t.descEn}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const perfList = document.getElementById('perf-list');
+      perfList.innerHTML = PERF_METRICS.map((m) => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="text-zinc-300">${isAr ? m.labelAr : m.labelEn}</span>
+            <span class="text-white font-black">${m.val}</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-zinc-400 to-white" style="width: ${m.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSkills() {
+      const isAr = state.lang === 'ar';
+      const grid = document.getElementById('skills-grid');
+      const filtered = state.skillCategory === 'all'
+        ? SKILLS
+        : SKILLS.filter((s) => s.cat === state.skillCategory);
+
+      grid.innerHTML = filtered.map((s) => `
+        <div class="tilt-card glass rounded-2xl p-5 space-y-3">
+          <div class="tilt-inner space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-white">${isAr ? s.titleAr : s.titleEn}</h3>
+              <span class="text-xs font-black text-white">${s.level}%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-zinc-400 to-white" style="width: ${s.level}%"></div>
+            </div>
+            <p class="text-xs text-zinc-300 leading-relaxed">${isAr ? s.descAr : s.descEn}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openProjectModal(projectId) {
+      const p = PROJECTS.find((item) => item.id === projectId);
+      if (!p) return;
+      const isAr = state.lang === 'ar';
+      const dict = I18N[state.lang];
+      const highlights = isAr ? p.highlightsAr : p.highlightsEn;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200 border border-white/20">
+            ${isAr ? p.badgeAr : p.badgeEn}
+          </span>
+          <h3 class="text-2xl font-black text-white">${isAr ? p.titleAr : p.titleEn}</h3>
+          <p class="text-sm text-zinc-200 leading-relaxed">${isAr ? p.summaryAr : p.summaryEn}</p>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+            <p class="text-xs font-extrabold text-white uppercase">${isAr ? 'أبرز المميزات التي تم بناؤها وتنفيذها:' : 'Verified Key Features Built:'}</p>
+            <ul class="space-y-2 text-sm text-zinc-200">
+              ${highlights.map((h) => `<li class="flex items-start gap-2"><span class="text-white font-bold">✓</span><span>${h}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${p.stack.map((s) => `<span class="px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-zinc-300">${s}</span>`).join('')}
+          </div>
+          <div class="pt-2">
+            <a href="${p.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-black text-sm transition">
+              <span>${dict.visitLive}: ${p.url}</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      `;
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyLanguage() {
+      const isAr = state.lang === 'ar';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+      document.getElementById('btn-lang').textContent = isAr ? 'EN' : 'عربي';
+
+      const dict = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      renderProfile();
+      renderProjects();
+      renderVersatility();
+      renderSkills();
+      bindTiltCards();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'glass-mono px-4 py-3 rounded-2xl text-sm font-bold text-white shadow-2xl flex items-center gap-2 border border-white/30 pointer-events-auto';
+      el.innerHTML = `<span class="text-white">✓</span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // =========================================================
+    // 6. EVENT LISTENERS & INITIALIZATION
+    // =========================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initThree();
+      applyLanguage();
+      initScrollAnimations();
+
+      // Cinematic Entrance Curtain Reveal
+      setTimeout(() => {
+        const curtain = document.getElementById('intro-curtain');
+        if (curtain) curtain.classList.add('done');
+        document.body.classList.add('entered');
+      }, 780);
+
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        applyLanguage();
+      });
+
+      document.getElementById('btn-print').addEventListener('click', () => {
+        window.print();
+      });
+
+      document.querySelectorAll('.scene-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setSceneMode(btn.dataset.scene));
+      });
+
+      document.querySelectorAll('.skill-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.skillCategory = btn.dataset.cat;
+          document.querySelectorAll('.skill-filter-btn').forEach((b) => {
+            const active = b.dataset.cat === state.skillCategory;
+            b.className = active
+              ? 'skill-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-zinc-950 transition'
+              : 'skill-filter-btn px-4 py-2 rounded-xl text-xs font-bold glass text-zinc-300 hover:text-white transition';
+          });
+          renderSkills();
+          bindTiltCards();
+        });
+      });
+
+      document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+
+      // Customizer Modal
+      const custModal = document.getElementById('customizer-modal');
+      document.getElementById('btn-customize').addEventListener('click', () => {
+        document.getElementById('cust-name').value = state.lang === 'ar' ? state.profile.nameAr : state.profile.nameEn;
+        document.getElementById('cust-role').value = state.lang === 'ar' ? state.profile.roleAr : state.profile.roleEn;
+        document.getElementById('cust-email').value = state.profile.email;
+        document.getElementById('cust-phone').value = state.profile.phone;
+        document.getElementById('cust-instagram').value = state.profile.instagram || '103v7';
+        document.getElementById('cust-github').value = state.profile.github;
+        custModal.classList.remove('hidden');
+        custModal.classList.add('flex');
+      });
+
+      document.getElementById('close-customizer-modal').addEventListener('click', () => {
+        custModal.classList.add('hidden');
+        custModal.classList.remove('flex');
+      });
+
+      document.getElementById('customizer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('cust-name').value.trim();
+        const roleVal = document.getElementById('cust-role').value.trim();
+        if (nameVal) {
+          state.profile.nameAr = nameVal;
+          state.profile.nameEn = nameVal;
+        }
+        if (roleVal) {
+          state.profile.roleAr = roleVal;
+          state.profile.roleEn = roleVal;
+        }
+        state.profile.email = document.getElementById('cust-email').value.trim();
+        state.profile.phone = document.getElementById('cust-phone').value.trim();
+        state.profile.instagram = document.getElementById('cust-instagram').value.trim() || '103v7';
+        state.profile.github = document.getElementById('cust-github').value.trim();
+        try {
+          localStorage.setItem('cv_3d_profile_v2', JSON.stringify(state.profile));
+        } catch (_) {}
+        renderProfile();
+        if (window.lucide) lucide.createIcons();
+        custModal.classList.add('hidden');
+        custModal.classList.remove('flex');
+        showToast(state.lang === 'ar' ? 'تم تحديث بيانات السي في بنجاح!' : 'CV profile updated!');
+      });
+
+      document.getElementById('cust-reset').addEventListener('click', () => {
+        state.profile = { ...DEFAULT_PROFILE };
+        try { localStorage.removeItem('cv_3d_profile_v2'); } catch (_) {}
+        renderProfile();
+        if (window.lucide) lucide.createIcons();
+        custModal.classList.add('hidden');
+        custModal.classList.remove('flex');
+        showToast(state.lang === 'ar' ? 'تمت استعادة البيانات الافتراضية.' : 'Reset to default profile.');
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const company = document.getElementById('inp-company').value.trim();
+        showToast(state.lang === 'ar'
+          ? `تم استلام رسالتك من (${company}) بنجاح! جاهز للتواصل.`
+          : `Inquiry from ${company} received! Ready to connect.`);
+        e.target.reset();
+      });
+    });
+  </script>
+</body>
+</html>
