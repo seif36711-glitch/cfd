@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Engineering Portfolio 3D | Live Demo</title>
+  <title>مطور برمجيات ويب | Full-Stack Developer</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -14,7 +14,7 @@
     :root {
       --bg: #030304;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 255, 255, 0.28);
+      --border-hover: rgba(255, 255, 255, 0.26);
     }
     html, body {
       background-color: var(--bg);
@@ -63,41 +63,41 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
     }
     #intro-curtain.done {
       opacity: 0;
-      transform: scale(1.1);
+      transform: scale(1.08);
       visibility: hidden;
       pointer-events: none;
     }
     .singularity-ring {
-      width: 144px;
-      height: 144px;
+      width: 136px;
+      height: 136px;
       border-radius: 9999px;
       border: 1.5px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 0 60px rgba(255, 255, 255, 0.16), inset 0 0 36px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 55px rgba(255, 255, 255, 0.15), inset 0 0 32px rgba(255, 255, 255, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      animation: singularityPulse 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: singularityPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .singularity-ring::before {
       content: "";
       position: absolute;
-      inset: -14px;
+      inset: -12px;
       border-radius: 9999px;
       border: 1px dashed rgba(255, 255, 255, 0.28);
       animation: spinSlow 2.4s linear infinite;
     }
     .singularity-core {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       border-radius: 9999px;
       background: #000000;
       border: 2px solid #ffffff;
-      box-shadow: 0 0 28px rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.6);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -108,13 +108,13 @@
     }
     @keyframes singularityPulse {
       0% { transform: scale(0.45); opacity: 0; }
-      55% { transform: scale(1.05); opacity: 1; }
+      60% { transform: scale(1.05); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     @keyframes spinSlow { to { transform: rotate(360deg); } }
 
     .panel {
-      background: rgba(10, 10, 13, 0.72);
+      background: rgba(10, 10, 13, 0.74);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
@@ -143,15 +143,15 @@
 
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(22px);
       transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.in-view { opacity: 1; transform: translateY(0); }
     .hero-anim {
       opacity: 0;
-      transform: translateY(24px);
-      filter: blur(5px);
-      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), filter 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      filter: blur(4px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     body.entered .hero-anim { opacity: 1; transform: translateY(0); filter: blur(0); }
     body.entered .hero-anim.d1 { transition-delay: 0.05s; }
@@ -162,7 +162,7 @@
     .nav-link.active { color: #ffffff; }
 
     @media print {
-      #webgl-canvas, #top-nav, #intro-curtain, #scroll-progress, #telemetry-pill, .no-print { display: none !important; }
+      #webgl-canvas, #top-nav, #intro-curtain, #scroll-progress, .no-print { display: none !important; }
       body { background: #ffffff !important; color: #09090b !important; }
       .panel { background: #ffffff !important; border: 1px solid #d4d4d8 !important; color: #09090b !important; }
       .reveal, .hero-anim { opacity: 1 !important; transform: none !important; filter: none !important; }
@@ -175,9 +175,9 @@
   <div id="intro-curtain" aria-hidden="true">
     <div class="flex flex-col items-center gap-5">
       <div class="singularity-ring">
-        <div class="singularity-core font-mono-tech">GPU</div>
+        <div class="singularity-core font-mono-tech">DEV</div>
       </div>
-      <span class="font-mono-tech text-[11px] font-semibold tracking-[0.35em] uppercase text-zinc-400">DEMO INITIALIZING</span>
+      <span class="font-mono-tech text-[11px] font-semibold tracking-[0.35em] uppercase text-zinc-400">PORTFOLIO</span>
     </div>
   </div>
 
@@ -191,13 +191,13 @@
     <nav class="max-w-6xl mx-auto panel rounded-2xl px-4 sm:px-5 py-3 flex items-center justify-between gap-4">
       <a href="#hero" class="flex items-center gap-3 shrink-0">
         <span class="w-8 h-8 rounded-lg bg-white text-zinc-950 font-black text-xs flex items-center justify-center font-mono-tech">DEV</span>
-        <span data-i18n="brandTitle" class="text-sm font-bold text-white hidden sm:inline">مهندس برمجيات ويب</span>
+        <span data-i18n="brandTitle" class="text-sm font-bold text-white hidden sm:inline">مطور برمجيات ويب</span>
       </a>
 
       <div class="hidden md:flex items-center gap-7 text-xs font-semibold text-zinc-400">
-        <a href="#projects" data-section="projects" data-i18n="navProjects" class="nav-link hover:text-white transition">دراسات الحالة</a>
-        <a href="#architecture" data-section="architecture" data-i18n="navArch" class="nav-link hover:text-white transition">المعمارية والأداء</a>
-        <a href="#experience" data-section="experience" data-i18n="navExperience" class="nav-link hover:text-white transition">التنفيذ والتعاون</a>
+        <a href="#projects" data-section="projects" data-i18n="navProjects" class="nav-link hover:text-white transition">الأعمال</a>
+        <a href="#architecture" data-section="architecture" data-i18n="navArch" class="nav-link hover:text-white transition">القدرات والأداء</a>
+        <a href="#experience" data-section="experience" data-i18n="navExperience" class="nav-link hover:text-white transition">الخبرة</a>
         <a href="#contact" data-section="contact" data-i18n="navContact" class="nav-link hover:text-white transition">التواصل</a>
       </div>
 
@@ -228,25 +228,21 @@
         <div class="hero-anim d1 flex flex-wrap items-center gap-2.5">
           <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full panel text-xs font-semibold text-zinc-200">
             <span class="w-2 h-2 rounded-full bg-white"></span>
-            <span data-i18n="heroBadge">جاهز للانضمام للشركات · Full-Stack & 3D</span>
-          </span>
-          <span id="telemetry-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full panel font-mono-tech text-[11px] text-zinc-400">
-            <span>GLSL Shader · 1 Draw Call ·</span>
-            <span class="text-white font-bold">60 FPS Target</span>
+            <span data-i18n="heroBadge">متاح للعمل · Full-Stack Web Developer</span>
           </span>
         </div>
 
-        <h1 data-i18n="heroHeadline" class="hero-anim d2 text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.15] tracking-tight">
-          هندسة تطبيقات الويب التفاعلية ومنصات الـ AI
+        <h1 data-i18n="heroHeadline" class="hero-anim d2 text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.18] tracking-tight">
+          مطور برمجيات ويب متكامل
         </h1>
 
-        <p data-i18n="heroSub" class="hero-anim d3 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl">
-          مطور ويب متكامل أبني أنظمة إنتاجية سريعة ومنخفضة استهلاك الموارد، تجمع بين تكامل نماذج الذكاء الاصطناعي، الاتصال المشفّر P2P، والرسوميات ثلاثية الأبعاد (WebGL/GLSL). سجل عملي في مشاريع الفريلانس، العمل الجماعي، وتنفيذ المهمات المعقدة بدقة.
+        <p data-i18n="heroSub" class="hero-anim d3 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl">
+          أطوّر تطبيقات ويب متكاملة عالية الأداء، بخبرة عملية في بناء منصات الذكاء الاصطناعي، أنظمة الاتصال المباشر (P2P)، والواجهات التفاعلية ثلاثية الأبعاد. عملت على مشاريع مستقلة ومع فرق متعددة لتنفيذ متطلبات العمل وتسليم منتجات مستقرة وقابلة للتوسع.
         </p>
 
         <div class="hero-anim d4 flex flex-wrap items-center gap-3 pt-2">
           <a href="#projects" class="px-6 py-3 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold text-sm flex items-center gap-2 transition">
-            <span data-i18n="ctaProjects">استعراض دراسات الحالة (3 منصات)</span>
+            <span data-i18n="ctaProjects">استعراض المشاريع المنشورة</span>
             <i data-lucide="arrow-down" class="w-4 h-4"></i>
           </a>
           <a href="https://wa.me/201206989454" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl panel hover:bg-white/10 text-white font-bold text-sm flex items-center gap-2 transition">
@@ -261,14 +257,14 @@
       </div>
     </section>
 
-    <!-- 01. ENGINEERING CASE STUDIES (3 LIVE PROJECTS) -->
+    <!-- 01. PUBLISHED PROJECTS -->
     <section id="projects" class="reveal space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">01 / PRODUCTION CASE STUDIES</span>
-          <h2 data-i18n="projHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">مشاريع حية منشورة ومفروزة هندسياً</h2>
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">01 / PRODUCTION WORK</span>
+          <h2 data-i18n="projHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">أعمال منشورة</h2>
         </div>
-        <p data-i18n="projSub" class="text-sm text-zinc-400">كل مشروع مفروز حسب المجال، المعمارية، والوحدات البرمجية.</p>
+        <p data-i18n="projSub" class="text-sm text-zinc-400">نماذج تطبيقات حية منشورة على Vercel مع ملخص تقني لكل مشروع.</p>
       </div>
 
       <div id="projects-grid" class="grid md:grid-cols-3 gap-6">
@@ -276,32 +272,30 @@
       </div>
     </section>
 
-    <!-- 02. ENGINEERING ARCHITECTURE, VERSATILITY & PERFORMANCE -->
+    <!-- 02. TECHNICAL CAPABILITIES & PERFORMANCE -->
     <section id="architecture" class="reveal space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-5">
         <div>
-          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">02 / ENGINEERING MATRIX</span>
-          <h2 data-i18n="archHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">المعمارية، تنوع المواقع، وكفاءة الأداء</h2>
+          <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">02 / TECHNICAL STACK</span>
+          <h2 data-i18n="archHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">القدرات التقنية وكفاءة الأداء</h2>
         </div>
         <div class="flex flex-wrap gap-1.5" id="layer-filters">
           <button type="button" data-layer="all" class="layer-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-zinc-950 transition" data-i18n="catAll">الكل</button>
           <button type="button" data-layer="graphics" class="layer-btn px-3 py-1.5 rounded-lg text-xs font-bold panel text-zinc-400 hover:text-white transition" data-i18n="catGraphics">الواجهات و 3D</button>
-          <button type="button" data-layer="systems" class="layer-btn px-3 py-1.5 rounded-lg text-xs font-bold panel text-zinc-400 hover:text-white transition" data-i18n="catSystems">الأنظمة و AI/P2P</button>
+          <button type="button" data-layer="systems" class="layer-btn px-3 py-1.5 rounded-lg text-xs font-bold panel text-zinc-400 hover:text-white transition" data-i18n="catSystems">AI و WebRTC</button>
           <button type="button" data-layer="perf" class="layer-btn px-3 py-1.5 rounded-lg text-xs font-bold panel text-zinc-400 hover:text-white transition" data-i18n="catPerf">الأداء والتسليم</button>
         </div>
       </div>
 
-      <!-- Filtered Engineering Layer Cards -->
       <div id="matrix-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Populated by JS -->
       </div>
 
-      <!-- Website Types + Resource Optimization Specs -->
       <div class="grid lg:grid-cols-12 gap-6 pt-2">
         <div class="lg:col-span-7 panel rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 data-i18n="typesTitle" class="text-base font-extrabold text-white">نطاق المشاريع التي أبنيها (Multi-Domain)</h3>
-            <span class="font-mono-tech text-[11px] text-zinc-400">6 CATEGORIES</span>
+            <h3 data-i18n="typesTitle" class="text-base font-extrabold text-white">أنواع المنصات التي أطوّرها</h3>
+            <span class="font-mono-tech text-[11px] text-zinc-400">6 DOMAINS</span>
           </div>
           <div id="site-types-grid" class="grid sm:grid-cols-2 gap-3">
             <!-- Populated by JS -->
@@ -310,7 +304,7 @@
 
         <div class="lg:col-span-5 panel tilt-panel rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 data-i18n="perfTitle" class="text-base font-extrabold text-white">هندسة الأداء وتقليل الموارد</h3>
+            <h3 data-i18n="perfTitle" class="text-base font-extrabold text-white">معايير الأداء واستهلاك الموارد</h3>
             <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
           </div>
           <div id="perf-list" class="space-y-3.5">
@@ -320,44 +314,44 @@
       </div>
     </section>
 
-    <!-- 03. EXECUTION PIPELINE (FREELANCE, COLLABORATION, DELIVERY) -->
+    <!-- 03. PRACTICAL EXPERIENCE -->
     <section id="experience" class="reveal space-y-8">
       <div class="border-b border-white/10 pb-5">
-        <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">03 / EXECUTION PIPELINE</span>
-        <h2 data-i18n="expHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">العمل الحر، التعاون الهندسي، وتنفيذ المهمات</h2>
+        <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">03 / EXPERIENCE</span>
+        <h2 data-i18n="expHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">الخبرة العملية والعمل الجماعي</h2>
       </div>
 
       <div class="grid md:grid-cols-3 gap-5">
         <div class="panel tilt-panel rounded-2xl p-6 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-xs text-zinc-500">STAGE 01 · SCOPING</span>
+            <span class="font-mono-tech text-xs text-zinc-500">FREELANCE</span>
             <i data-lucide="briefcase" class="w-4 h-4 text-white"></i>
           </div>
-          <h3 data-i18n="exp1Title" class="text-base font-extrabold text-white">التعامل مع عملاء الفريلانس</h3>
+          <h3 data-i18n="exp1Title" class="text-base font-extrabold text-white">العمل مع عملاء مستقلين</h3>
           <p data-i18n="exp1Desc" class="text-sm text-zinc-400 leading-relaxed">
-            خبرة مباشرة مع عملاء متعددين في تحويل الأفكار والمتطلبات التجارية إلى مواصفات تقنية واضحة ومنتجات فعلية.
+            تنفيذ مشاريع متنوعة لعملاء الفريلانس بدءاً من فهم متطلبات العمل وحتى النشر والتشغيل الفعلي.
           </p>
         </div>
 
         <div class="panel tilt-panel rounded-2xl p-6 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-xs text-zinc-500">STAGE 02 · COLLABORATION</span>
+            <span class="font-mono-tech text-xs text-zinc-500">COLLABORATION</span>
             <i data-lucide="users" class="w-4 h-4 text-white"></i>
           </div>
-          <h3 data-i18n="exp2Title" class="text-base font-extrabold text-white">العمل مع فرق متعددة</h3>
+          <h3 data-i18n="exp2Title" class="text-base font-extrabold text-white">العمل ضمن فرق متعددة</h3>
           <p data-i18n="exp2Desc" class="text-sm text-zinc-400 leading-relaxed">
-            تعاون مرن مع مطورين ومصممين وأصحاب مشاريع؛ مما يضمن سرعة الاندماج والالتزام بمعايير العمل الجماعي داخل الشركات.
+            تعاون مستمر مع مطورين ومصممين وأصحاب مشاريع، مع سرعة التكيف مع بيئة العمل المؤسسية.
           </p>
         </div>
 
         <div class="panel tilt-panel rounded-2xl p-6 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-mono-tech text-xs text-zinc-500">STAGE 03 · DELIVERY</span>
+            <span class="font-mono-tech text-xs text-zinc-500">EXECUTION</span>
             <i data-lucide="check-circle-2" class="w-4 h-4 text-white"></i>
           </div>
-          <h3 data-i18n="exp3Title" class="text-base font-extrabold text-white">تنفيذ المهمات الصعبة</h3>
+          <h3 data-i18n="exp3Title" class="text-base font-extrabold text-white">إنجاز المهام والالتزام</h3>
           <p data-i18n="exp3Desc" class="text-sm text-zinc-400 leading-relaxed">
-            القدرة على استلام المهمات التقنية المعقدة، تفكيكها، حل المشكلات بسرعة، والتسليم بجودة إنتاجية عالية.
+            خبرة في تقسيم المهام البرمجية، معالجة المشكلات التقنية بسرعة، وتسليم العمل في الوقت المحدد.
           </p>
         </div>
       </div>
@@ -366,9 +360,9 @@
     <!-- 04. DIRECT CONTACT (WHATSAPP & INSTAGRAM ONLY) -->
     <section id="contact" class="reveal space-y-6">
       <div class="border-b border-white/10 pb-5">
-        <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">04 / DIRECT CHANNELS</span>
+        <span class="font-mono-tech text-xs font-bold uppercase tracking-widest text-zinc-500">04 / CONTACT</span>
         <h2 data-i18n="contactHeading" class="text-2xl sm:text-3xl font-black text-white mt-1">التواصل المباشر</h2>
-        <p data-i18n="contactSub" class="text-sm text-zinc-400 mt-1">للمقابلات التقنية وعروض العمل عبر واتساب أو إنستغرام فقط.</p>
+        <p data-i18n="contactSub" class="text-sm text-zinc-400 mt-1">للمقابلات وعروض العمل عبر واتساب أو إنستغرام.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-5">
@@ -402,7 +396,7 @@
 
   </main>
 
-  <!-- ARCHITECTURE & CASE STUDY MODAL -->
+  <!-- PROJECT DETAIL MODAL -->
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
     <div class="panel rounded-2xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-5 border-white/20">
       <button id="close-project-modal" type="button" class="absolute top-5 left-5 rtl:left-5 ltr:right-5 w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition" aria-label="Close">
@@ -414,21 +408,21 @@
 
   <script>
     // =========================================================
-    // 1. STRUCTURED ENGINEERING DATA
+    // 1. PROJECT & CAPABILITY DATA
     // =========================================================
     const PROJECTS = [
       {
         id: 'judge-ai',
-        num: 'CASE 01',
+        num: '01',
         domainAr: 'ذكاء اصطناعي وإنتاجية',
         domainEn: 'AI & Productivity',
         url: 'https://two-theta-76.vercel.app/',
         titleAr: 'منصة «القاضي» للذكاء الاصطناعي',
         titleEn: 'THE JUDGE — Multi-Model AI Platform',
-        problemAr: 'توحيد نماذج لغوية متعددة وأدوات إنتاجية في واجهة عربية واحدة سريعة.',
-        problemEn: 'Unifying multiple LLMs and productivity workflows in a single Arabic-first UI.',
-        archAr: 'توجيه نماذج OpenRouter + نظام شخصيات ديناميكي + 7 وحدات متكاملة.',
-        archEn: 'OpenRouter model routing + dynamic persona engine + 7 integrated modules.',
+        summaryAr: 'منصة ويب عربية تتيح التبديل بين عدة نماذج ذكاء اصطناعي عبر OpenRouter مع أدوات إنتاجية متكاملة.',
+        summaryEn: 'Arabic AI web platform supporting multiple OpenRouter models with integrated productivity tools.',
+        archAr: 'توجيه نماذج OpenRouter + أوضاع شخصية متعددة + 7 أقسام متكاملة.',
+        archEn: 'OpenRouter model routing + multi-persona system + 7 integrated modules.',
         highlightsAr: [
           'دعم نماذج OpenRouter (Trinity، MiniMax 2.5، GLM 4.5، Trinity Mini)',
           '4 شخصيات ذكية: خبير شامل، خبير تعلم، باحث رقمي، وسريع ومباشر',
@@ -441,20 +435,20 @@
           '7 modules: Image Gen, Task Planner, Daily Tasks, Voice Chat, Games, History, Settings',
           'Voice input, file attachments, and gamified points/badges system'
         ],
-        stack: ['OpenRouter API', 'Voice Input', 'Dark Luxury UI']
+        stack: ['OpenRouter API', 'Voice Input', 'Dark UI']
       },
       {
         id: 'judge-p2p',
-        num: 'CASE 02',
-        domainAr: 'اتصالات مشفّرة P2P',
-        domainEn: 'Encrypted P2P Comms',
+        num: '02',
+        domainAr: 'اتصال مباشر P2P',
+        domainEn: 'Encrypted P2P',
         url: 'https://sssss-rouge.vercel.app/',
         titleAr: 'تطبيق «القاضي» للتواصل المشفّر',
-        titleEn: 'THE JUDGE — Encrypted P2P Messenger',
-        problemAr: 'تمكين تواصل مباشر ومشفّر بدون تعقيد تسجيل الدخول مع كسر حاجز اللغة.',
-        problemEn: 'Frictionless direct P2P communication without login overhead plus live translation.',
-        archAr: 'ربط ثنائي عبر الأكواد + بث 480p/60fps + محرك ترجمة لحظي مدمج.',
-        archEn: 'Code-based peer pairing + 480p/60fps media stream + inline live translation.',
+        titleEn: 'THE JUDGE — P2P Messenger',
+        summaryAr: 'تطبيق تواصل مباشر ومشفّر للمحادثات والمكالمات ومشاركة الشاشة مع ترجمة فورية مدمجة.',
+        summaryEn: 'Direct encrypted P2P app for chat, voice/video calls, and screen sharing with live translation.',
+        archAr: 'ربط ثنائي عبر الأكواد + بث 480p/60fps + ترجمة فورية مدمجة.',
+        archEn: 'Code-based peer pairing + 480p/60fps streaming + inline live translation.',
         highlightsAr: [
           'ربط آمن ثنائي عبر الأكواد (توليد معرّف فوري) بدون تسجيل دخول تقليدي',
           'ترجمة فورية مدمجة في المحادثة بين اللغات (مثل: العربية ⇄ البولندية)',
@@ -467,19 +461,19 @@
           'Voice, Video, and Screen Sharing with stream quality controls (480p / 60fps)',
           'Voice notes, file attachments, UI language switcher, and built-in games'
         ],
-        stack: ['WebRTC / P2P', 'Live Translation', '60fps Stream']
+        stack: ['WebRTC / P2P', 'Live Translation', '60fps']
       },
       {
         id: 'study-desk',
-        num: 'CASE 03',
-        domainAr: 'بيئة تعليمية 3D',
-        domainEn: '3D EdTech Environment',
+        num: '03',
+        domainAr: 'تعليم تفاعلي 3D',
+        domainEn: '3D EdTech',
         url: 'https://23ss.vercel.app/',
         titleAr: 'منصة «طاولة المذاكرة» 3D',
         titleEn: '3D Interactive Study Desk',
-        problemAr: 'محاكاة تجربة المذاكرة والكتب الورقية رقمياً بتفاعل حسي وأدوات متخصصة.',
-        problemEn: 'Translating physical paper-book study into an interactive 3D digital workspace.',
-        archAr: 'أنيميشن تقليب ورق 3D + توليف صوتي للقلم + 4 كتب بأدوات متخصصة.',
+        summaryAr: 'منصة تعليمية وتدوين ملاحظات ثلاثية الأبعاد تحاكي الدفاتر الورقية مع مؤثرات صوتية وأدوات لكل مادة.',
+        summaryEn: 'Interactive 3D learning and note-taking platform simulating realistic notebooks with audio SFX.',
+        archAr: 'أنيميشن تقليب ورق 3D + مؤثرات صوتية للقلم + 4 كتب بأدوات متخصصة.',
         archEn: '3D page-flip kinematics + pen audio synthesis + 4 subject toolkits.',
         highlightsAr: [
           'واجهة دفتر مفتوح بصفحتين متقابلتين مع أنيميشن تقليب الورق 3D',
@@ -493,19 +487,19 @@
           '4 specialized books: General, Talking Dictionary, Satellite Atlas, Math Casio & Geometry',
           'Font family (e.g., Ruqaa) & size controls, keyboard navigation, and custom books'
         ],
-        stack: ['3D Page Flip', 'Web Audio SFX', 'EdTech Tools']
+        stack: ['3D Page Flip', 'Web Audio', 'EdTech']
       }
     ];
 
     const MATRIX_ITEMS = [
-      { layer: 'graphics', tag: 'WebGL / GLSL', titleAr: 'رسوميات 3D خفيفة (GPU Shaders)', titleEn: 'Lightweight 3D (GPU Shaders)', descAr: 'تشغيل مشاهد معقدة عبر Shader واحد بدون إرهاق المعالج.', descEn: 'Complex 3D visuals in 1 GPU draw call with zero CPU loop bloat.' },
-      { layer: 'graphics', tag: 'UI / Motion', titleAr: 'واجهات تفاعلية 60 FPS', titleEn: '60 FPS Interactive UI', descAr: 'انتقالات محسوبة بالـ GPU وتوافق كامل مع كل الشاشات.', descEn: 'GPU-composited transitions and fluid cross-device layouts.' },
-      { layer: 'systems', tag: 'AI Routing', titleAr: 'تكامل نماذج الذكاء الاصطناعي', titleEn: 'Multi-LLM Integration', descAr: 'ربط OpenRouter، تبديل الشخصيات، والإدخال الصوتي.', descEn: 'OpenRouter routing, persona switching & voice input.' },
-      { layer: 'systems', tag: 'Real-Time', titleAr: 'أنظمة P2P والترجمة الفورية', titleEn: 'P2P & Live Translation', descAr: 'اتصال مشفّر مباشر بالأكواد مع بث فيديو ومشاركة شاشة.', descEn: 'Code-paired encrypted P2P with video & screen share.' },
-      { layer: 'perf', tag: 'Optimization', titleAr: 'استهلاك منخفض للموارد', titleEn: 'Low Resource Footprint', descAr: 'إيقاف الرسم في الخلفية وتحديد DPR لتوفير البطارية والـ RAM.', descEn: 'Tab-visibility pause & capped DPR to save battery and RAM.' },
-      { layer: 'perf', tag: 'Architecture', titleAr: 'كود نظيف وقابل للتوسع', titleEn: 'Clean Modular Code', descAr: 'فصل البيانات عن العرض وسهولة الصيانة والتطوير.', descEn: 'Data-driven rendering and maintainable component logic.' },
-      { layer: 'perf', tag: 'Freelance', titleAr: 'تحليل المتطلبات والتسليم', titleEn: 'Scoping & Client Delivery', descAr: 'تحويل متطلبات العملاء لتطبيقات منشورة على Vercel.', descEn: 'Turning client briefs into live Vercel deployments.' },
-      { layer: 'perf', tag: 'Teamwork', titleAr: 'العمل الجماعي وتنفيذ المهمات', titleEn: 'Teamwork & Execution', descAr: 'انسجام سريع مع الفرق الهندسية والالتزام بالمواعيد.', descEn: 'Fast onboarding into engineering teams and reliable delivery.' }
+      { layer: 'graphics', tag: 'WebGL / GLSL', titleAr: 'رسوميات 3D خفيفة (GPU Shaders)', titleEn: 'Lightweight 3D (GPU Shaders)', descAr: 'رسم مشاهد 3D عبر Shader واحد على معالج الرسوميات دون استهلاك المعالج.', descEn: '3D rendering in 1 GPU draw call without heavy CPU overhead.' },
+      { layer: 'graphics', tag: 'UI / Motion', titleAr: 'واجهات متجاوبة وسلسة', titleEn: 'Fluid Responsive UI', descAr: 'حركات ناعمة متوافقة مع الهاتف والكمبيوتر بسرعة 60 إطار بالثانية.', descEn: 'Smooth 60fps transitions across mobile and desktop screens.' },
+      { layer: 'systems', tag: 'AI APIs', titleAr: 'ربط نماذج الذكاء الاصطناعي', titleEn: 'Multi-LLM Integration', descAr: 'تكامل OpenRouter، تخصيص الشخصيات، والإدخال الصوتي.', descEn: 'OpenRouter routing, persona switching & voice input.' },
+      { layer: 'systems', tag: 'WebRTC', titleAr: 'أنظمة P2P والترجمة الفورية', titleEn: 'P2P & Live Translation', descAr: 'اتصال مشفّر مباشر بالأكواد مع بث فيديو ومشاركة شاشة.', descEn: 'Code-paired encrypted P2P with video & screen share.' },
+      { layer: 'perf', tag: 'Performance', titleAr: 'تقليل استهلاك الموارد', titleEn: 'Low Resource Footprint', descAr: 'إيقاف الرسم عند إخفاء الصفحة وتحديد الدقة للحفاظ على البطارية.', descEn: 'Tab-visibility pause & capped DPR for battery efficiency.' },
+      { layer: 'perf', tag: 'Code Quality', titleAr: 'بنية كود منظمة', titleEn: 'Clean Modular Code', descAr: 'فصل البيانات عن الواجهة لسهولة الصيانة والتطوير المستقبلي.', descEn: 'Data-driven rendering and maintainable component logic.' },
+      { layer: 'perf', tag: 'Freelance', titleAr: 'تحليل المتطلبات والتسليم', titleEn: 'Scoping & Client Delivery', descAr: 'تحويل أفكار العملاء إلى تطبيقات منشورة وجاهزة للاستخدام.', descEn: 'Turning client briefs into live Vercel deployments.' },
+      { layer: 'perf', tag: 'Teamwork', titleAr: 'العمل الجماعي وتنفيذ المهام', titleEn: 'Teamwork & Execution', descAr: 'التعاون مع فرق متنوعة والالتزام بجودة التسليم والمواعيد.', descEn: 'Fast onboarding into engineering teams and reliable delivery.' }
     ];
 
     const WEBSITE_TYPES = [
@@ -518,83 +512,83 @@
     ];
 
     const PERF_METRICS = [
-      { labelAr: 'سحب المعالج للخلفية 3D (1 Draw Call)', labelEn: '3D Background Overhead (1 Draw Call)', val: '< 2% CPU', pct: 98 },
+      { labelAr: 'استهلاك المعالج للخلفية 3D (1 Draw Call)', labelEn: '3D Background Overhead (1 Draw Call)', val: '< 2% CPU', pct: 98 },
       { labelAr: 'سرعة استجابة الواجهة', labelEn: 'UI Interaction Latency', val: '< 16ms', pct: 97 },
-      { labelAr: 'توافق الأجهزة والشاشات', labelEn: 'Cross-Device Compatibility', val: '100%', pct: 100 },
-      { labelAr: 'كفاءة استهلاك الذاكرة', labelEn: 'Memory Footprint Efficiency', val: 'Optimal', pct: 96 }
+      { labelAr: 'توافق الهاتف والكمبيوتر', labelEn: 'Mobile & Desktop Fit', val: '100%', pct: 100 },
+      { labelAr: 'كفاءة استهلاك الذاكرة', labelEn: 'Memory Efficiency', val: 'Optimal', pct: 96 }
     ];
 
     const I18N = {
       ar: {
-        brandTitle: 'مهندس برمجيات ويب',
-        navProjects: 'دراسات الحالة',
-        navArch: 'المعمارية والأداء',
-        navExperience: 'التنفيذ والتعاون',
+        brandTitle: 'مطور برمجيات ويب',
+        navProjects: 'الأعمال',
+        navArch: 'القدرات والأداء',
+        navExperience: 'الخبرة',
         navContact: 'التواصل',
         btnWhatsapp: 'واتساب',
-        heroBadge: 'جاهز للانضمام للشركات · Full-Stack & 3D',
-        heroHeadline: 'هندسة تطبيقات الويب التفاعلية ومنصات الـ AI',
-        heroSub: 'مطور ويب متكامل أبني أنظمة إنتاجية سريعة ومنخفضة استهلاك الموارد، تجمع بين تكامل نماذج الذكاء الاصطناعي، الاتصال المشفّر P2P، والرسوميات ثلاثية الأبعاد (WebGL/GLSL). سجل عملي في مشاريع الفريلانس، العمل الجماعي، وتنفيذ المهمات المعقدة بدقة.',
-        ctaProjects: 'استعراض دراسات الحالة (3 منصات)',
-        projHeading: 'مشاريع حية منشورة ومفروزة هندسياً',
-        projSub: 'كل مشروع مفروز حسب المجال، المعمارية، والوحدات البرمجية.',
-        archHeading: 'المعمارية، تنوع المواقع، وكفاءة الأداء',
+        heroBadge: 'متاح للعمل · Full-Stack Web Developer',
+        heroHeadline: 'مطور برمجيات ويب متكامل',
+        heroSub: 'أطوّر تطبيقات ويب متكاملة عالية الأداء، بخبرة عملية في بناء منصات الذكاء الاصطناعي، أنظمة الاتصال المباشر (P2P)، والواجهات التفاعلية ثلاثية الأبعاد. عملت على مشاريع مستقلة ومع فرق متعددة لتنفيذ متطلبات العمل وتسليم منتجات مستقرة وقابلة للتوسع.',
+        ctaProjects: 'استعراض المشاريع المنشورة',
+        projHeading: 'أعمال منشورة',
+        projSub: 'نماذج تطبيقات حية منشورة على Vercel مع ملخص تقني لكل مشروع.',
+        archHeading: 'القدرات التقنية وكفاءة الأداء',
         catAll: 'الكل',
         catGraphics: 'الواجهات و 3D',
-        catSystems: 'الأنظمة و AI/P2P',
+        catSystems: 'AI و WebRTC',
         catPerf: 'الأداء والتسليم',
-        typesTitle: 'نطاق المشاريع التي أبنيها (Multi-Domain)',
-        perfTitle: 'هندسة الأداء وتقليل الموارد',
-        expHeading: 'العمل الحر، التعاون الهندسي، وتنفيذ المهمات',
-        exp1Title: 'التعامل مع عملاء الفريلانس',
-        exp1Desc: 'خبرة مباشرة مع عملاء متعددين في تحويل الأفكار والمتطلبات التجارية إلى مواصفات تقنية واضحة ومنتجات فعلية.',
-        exp2Title: 'العمل مع فرق متعددة',
-        exp2Desc: 'تعاون مرن مع مطورين ومصممين وأصحاب مشاريع؛ مما يضمن سرعة الاندماج والالتزام بمعايير العمل الجماعي داخل الشركات.',
-        exp3Title: 'تنفيذ المهمات الصعبة',
-        exp3Desc: 'القدرة على استلام المهمات التقنية المعقدة، تفكيكها، حل المشكلات بسرعة، والتسليم بجودة إنتاجية عالية.',
+        typesTitle: 'أنواع المنصات التي أطوّرها',
+        perfTitle: 'معايير الأداء واستهلاك الموارد',
+        expHeading: 'الخبرة العملية والعمل الجماعي',
+        exp1Title: 'العمل مع عملاء مستقلين',
+        exp1Desc: 'تنفيذ مشاريع متنوعة لعملاء الفريلانس بدءاً من فهم متطلبات العمل وحتى النشر والتشغيل الفعلي.',
+        exp2Title: 'العمل ضمن فرق متعددة',
+        exp2Desc: 'تعاون مستمر مع مطورين ومصممين وأصحاب مشاريع، مع سرعة التكيف مع بيئة العمل المؤسسية.',
+        exp3Title: 'إنجاز المهام والالتزام',
+        exp3Desc: 'خبرة في تقسيم المهام البرمجية، معالجة المشكلات التقنية بسرعة، وتسليم العمل في الوقت المحدد.',
         contactHeading: 'التواصل المباشر',
-        contactSub: 'للمقابلات التقنية وعروض العمل عبر واتساب أو إنستغرام فقط.',
+        contactSub: 'للمقابلات وعروض العمل عبر واتساب أو إنستغرام.',
         visitLive: 'فتح الموقع',
-        viewDetails: 'فحص المعمارية'
+        viewDetails: 'التفاصيل التقنية'
       },
       en: {
-        brandTitle: 'Web Software Engineer',
-        navProjects: 'Case Studies',
-        navArch: 'Architecture',
-        navExperience: 'Execution',
+        brandTitle: 'Web Software Developer',
+        navProjects: 'Work',
+        navArch: 'Capabilities',
+        navExperience: 'Experience',
         navContact: 'Contact',
         btnWhatsapp: 'WhatsApp',
-        heroBadge: 'Ready for Engineering Teams · Full-Stack & 3D',
-        heroHeadline: 'Interactive 3D Web & AI Systems Engineering',
-        heroSub: 'Full-Stack developer building fast, low-overhead production platforms combining multi-LLM integration, encrypted P2P communication, and GPU-accelerated 3D graphics (WebGL/GLSL). Proven track record in freelance delivery, team collaboration, and complex task execution.',
-        ctaProjects: 'Explore Case Studies (3 Live Apps)',
-        projHeading: 'Live Production Case Studies',
-        projSub: 'Each deployed platform structured by domain, architecture, and modules.',
-        archHeading: 'Engineering Matrix, Versatility & Performance',
+        heroBadge: 'Available · Full-Stack Web Developer',
+        heroHeadline: 'Full-Stack Web Developer',
+        heroSub: 'I build high-performance web applications with hands-on experience in AI platforms, encrypted P2P communication systems, and interactive 3D interfaces. Experienced with freelance clients and cross-functional teams delivering reliable, scalable products.',
+        ctaProjects: 'Explore Published Work',
+        projHeading: 'Published Work',
+        projSub: 'Live production applications deployed on Vercel with technical summaries.',
+        archHeading: 'Technical Capabilities & Performance',
         catAll: 'All',
         catGraphics: 'UI & 3D',
-        catSystems: 'AI & P2P Systems',
+        catSystems: 'AI & WebRTC',
         catPerf: 'Perf & Delivery',
-        typesTitle: 'Multi-Domain Website Capabilities',
-        perfTitle: 'Resource & Performance Engineering',
-        expHeading: 'Freelance, Collaboration & Execution Pipeline',
-        exp1Title: 'Freelance Client Scoping',
-        exp1Desc: 'Direct experience turning diverse client requirements into clear technical specs and deployed products.',
+        typesTitle: 'Platforms & Websites I Build',
+        perfTitle: 'Performance & Resource Efficiency',
+        expHeading: 'Practical Experience & Collaboration',
+        exp1Title: 'Freelance Client Work',
+        exp1Desc: 'Delivered diverse freelance projects from requirements analysis through production deployment.',
         exp2Title: 'Cross-Team Collaboration',
-        exp2Desc: 'Agile communication with developers, designers, and stakeholders for rapid onboarding.',
-        exp3Title: 'Complex Task Execution',
-        exp3Desc: 'Deconstructing hard engineering problems, debugging fast, and shipping production quality.',
+        exp2Desc: 'Worked alongside developers, designers, and stakeholders with fast team onboarding.',
+        exp3Title: 'Task Execution & Delivery',
+        exp3Desc: 'Breaking down technical tasks, resolving issues quickly, and shipping on schedule.',
         contactHeading: 'Direct Contact',
-        contactSub: 'Reach out for technical interviews or hiring inquiries via WhatsApp or Instagram only.',
-        visitLive: 'Live Demo',
-        viewDetails: 'Architecture'
+        contactSub: 'Available for interviews and opportunities via WhatsApp or Instagram.',
+        visitLive: 'Live Site',
+        viewDetails: 'Technical Details'
       }
     };
 
     const state = { lang: 'ar', activeLayer: 'all' };
 
     // =========================================================
-    // 2. ULTRA-LIGHTWEIGHT GLSL SHADER BLACK HOLE (1 DRAW CALL)
+    // 2. MOBILE-SAFE HIGHP GLSL SHADER BLACK HOLE (1 DRAW CALL)
     // =========================================================
     function initShaderBlackHole() {
       const canvas = document.getElementById('webgl-canvas');
@@ -620,15 +614,23 @@
         }
       `;
 
+      // highp ensures smooth animation & hash stability on mobile GPUs
       const fragmentShader = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+        precision highp float;
+        #else
         precision mediump float;
+        #endif
+
         uniform float u_time;
         uniform vec2 u_res;
         uniform vec2 u_mouse;
         varying vec2 vUv;
 
         float hash(vec2 p) {
-          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
         }
 
         float noise(vec2 p) {
@@ -645,40 +647,46 @@
         void main() {
           vec2 uv = (gl_FragCoord.xy - 0.5 * u_res.xy) / min(u_res.x, u_res.y);
 
-          // Position Black Hole cleanly on left side (away from RTL headline) with subtle mouse parallax
-          vec2 center = vec2(-0.48, 0.02) + u_mouse * 0.03;
+          // Responsive center: centered-top on mobile portrait, left side on desktop
+          bool isPortrait = u_res.x < u_res.y;
+          vec2 baseCenter = isPortrait ? vec2(0.0, 0.22) : vec2(-0.46, 0.02);
+          vec2 center = baseCenter + u_mouse * 0.035;
           vec2 p = uv - center;
+
+          float scale = isPortrait ? 1.25 : 1.0;
+          p *= scale;
 
           float r = length(p);
           float angle = atan(p.y, p.x);
 
-          // Tilted accretion disk projection
-          vec2 dp = vec2(p.x * 1.0, p.y * 3.1 + p.x * 0.45);
+          // Tilted relativistic accretion disk
+          vec2 dp = vec2(p.x, p.y * 3.0 + p.x * 0.42);
           float dr = length(dp);
           float dAngle = atan(dp.y, dp.x);
 
-          // Swirling relativistic spiral bands
-          float swirl = dAngle + 3.2 / (dr + 0.12) - u_time * 0.55;
-          float n1 = noise(vec2(dr * 9.0, swirl * 2.0));
-          float n2 = noise(vec2(dr * 18.0 - u_time * 0.4, swirl * 3.0));
-          float diskMask = smoothstep(0.19, 0.23, dr) * smoothstep(0.85, 0.28, dr);
-          float disk = diskMask * (0.45 + 0.55 * n1 * n2);
+          // Clearly visible, smooth orbital rotation on both mobile & desktop
+          float t = mod(u_time, 628.3185);
+          float swirl = dAngle + 3.0 / (dr + 0.14) - t * 1.15;
+          float n1 = noise(vec2(dr * 8.0, swirl * 2.0));
+          float n2 = noise(vec2(dr * 15.0 - t * 0.65, swirl * 3.0));
+          float diskMask = smoothstep(0.185, 0.23, dr) * smoothstep(0.88, 0.28, dr);
+          float disk = diskMask * (0.42 + 0.58 * n1 * n2);
 
-          // Relativistic Doppler beaming (brighter on approaching side)
-          float doppler = 0.72 + 0.38 * cos(dAngle + 0.5);
+          // Rotating Doppler asymmetry
+          float doppler = 0.7 + 0.35 * cos(dAngle + 0.6 - t * 0.25);
           disk *= doppler;
 
-          // Gravitational lensing upper/lower photon arcs
-          float lensRadius = 0.215;
-          float photonRing = exp(-abs(r - lensRadius) * 95.0) * 0.85;
-          float outerGlow = exp(-abs(r - lensRadius) * 18.0) * 0.16;
+          // Sharp photon sphere ring + subtle rotating flare
+          float lensRadius = 0.21;
+          float photonRing = exp(-abs(r - lensRadius) * 90.0) * 0.82;
+          float flare = 0.85 + 0.25 * cos(angle * 2.0 - t * 1.4);
+          float outerGlow = exp(-abs(r - lensRadius) * 16.0) * 0.16;
 
-          // Pitch-black Event Horizon core
+          // Pitch-black Event Horizon
           float horizon = smoothstep(0.185, 0.205, r);
 
-          float intensity = (disk * 0.85 + photonRing + outerGlow) * horizon;
-          // Crisp ring edge right at event horizon
-          intensity += exp(-abs(r - 0.202) * 140.0) * 0.75;
+          float intensity = (disk * 0.9 + photonRing * flare + outerGlow) * horizon;
+          intensity += exp(-abs(r - 0.202) * 135.0) * 0.72 * flare;
 
           vec3 col = vec3(intensity);
           float alpha = clamp(intensity * 0.95 + (1.0 - horizon) * 0.92, 0.0, 1.0);
@@ -698,13 +706,19 @@
         targetMy = -(e.clientY / window.innerHeight - 0.5) * 2;
       }, { passive: true });
 
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          targetMx = (e.touches[0].clientX / window.innerWidth - 0.5) * 2;
+          targetMy = -(e.touches[0].clientY / window.innerHeight - 0.5) * 2;
+        }
+      }, { passive: true });
+
       window.addEventListener('resize', () => {
         renderer.setSize(window.innerWidth, window.innerHeight);
         uniforms.u_res.value.set(window.innerWidth, window.innerHeight);
       });
 
-      
-      let frames = 0, lastFpsTime = performance.now(), lastTime = performance.now();
+      let lastTime = performance.now();
       let rafId = null;
 
       function renderLoop(now) {
@@ -713,18 +727,11 @@
         lastTime = now;
         uniforms.u_time.value += dt;
 
-        curMx += (targetMx - curMx) * 0.05;
-        curMy += (targetMy - curMy) * 0.05;
+        curMx += (targetMx - curMx) * 0.06;
+        curMy += (targetMy - curMy) * 0.06;
         uniforms.u_mouse.value.set(curMx, curMy);
 
         renderer.render(scene, camera);
-
-        frames++;
-        if (now - lastFpsTime >= 1000) {
-          
-          frames = 0;
-          lastFpsTime = now;
-        }
         rafId = requestAnimationFrame(renderLoop);
       }
 
@@ -800,14 +807,11 @@
         <article class="panel tilt-panel rounded-2xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between">
-              <span class="font-mono-tech text-[11px] font-bold text-zinc-500">${p.num}</span>
+              <span class="font-mono-tech text-xs font-bold text-zinc-500">${p.num}</span>
               <span class="px-2.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-[11px] font-semibold text-zinc-300">${isAr ? p.domainAr : p.domainEn}</span>
             </div>
             <h3 class="text-lg font-extrabold text-white leading-snug">${isAr ? p.titleAr : p.titleEn}</h3>
-            <div class="space-y-2 text-xs leading-relaxed">
-              <p class="text-zinc-300"><span class="text-zinc-500 font-bold">${isAr ? 'الهدف:' : 'Scope:'}</span> ${isAr ? p.problemAr : p.problemEn}</p>
-              <p class="text-zinc-400"><span class="text-zinc-500 font-bold">${isAr ? 'المعمارية:' : 'Arch:'}</span> ${isAr ? p.archAr : p.archEn}</p>
-            </div>
+            <p class="text-sm text-zinc-300 leading-relaxed">${isAr ? p.summaryAr : p.summaryEn}</p>
             <div class="flex flex-wrap gap-1.5 pt-1">
               ${p.stack.map((s) => `<span class="px-2 py-0.5 rounded bg-white/5 font-mono-tech text-[10px] text-zinc-300">${s}</span>`).join('')}
             </div>
@@ -879,7 +883,7 @@
           <h3 class="text-2xl font-black text-white">${isAr ? p.titleAr : p.titleEn}</h3>
           <p class="text-sm text-zinc-300 leading-relaxed">${isAr ? p.archAr : p.archEn}</p>
           <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
-            <p class="font-mono-tech text-xs font-bold text-zinc-400 uppercase">${isAr ? 'الوحدات والمميزات المنفذة:' : 'Verified Modules & Features:'}</p>
+            <p class="font-mono-tech text-xs font-bold text-zinc-400 uppercase">${isAr ? 'المميزات والوحدات المنفذة:' : 'Verified Modules & Features:'}</p>
             <ul class="space-y-2 text-sm text-zinc-200">
               ${highlights.map((h) => `<li class="flex items-start gap-2"><span class="text-white">•</span><span>${h}</span></li>`).join('')}
             </ul>
@@ -931,7 +935,7 @@
         const curtain = document.getElementById('intro-curtain');
         if (curtain) curtain.classList.add('done');
         document.body.classList.add('entered');
-      }, 900);
+      }, 850);
 
       document.getElementById('btn-lang').addEventListener('click', () => {
         state.lang = state.lang === 'ar' ? 'en' : 'ar';
